@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AutoSUT measures which parts of a replay environment public threat intelligence supports, and tests whether the parts it leaves open change execution.">
+  <title>AutoSUT | Same Evidence, Different Outcome</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261010-demo">
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to main content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top">Auto<span>SUT</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="#principle">Principle</a>
+      <a href="#method">Method</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#demo">Demo</a>
+      <a href="#release">Release</a>
+    </nav>
+  </header>
+
+  <main id="top" tabindex="-1">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Research preview</p>
+        <h1>Same evidence.<br>Different outcome.</h1>
+        <p class="lede">AutoSUT measures which parts of a replay environment public threat intelligence supports, and shows that the parts it leaves open can change whether a procedure runs.</p>
+        <p class="hero-links">
+          <a class="text-link" href="#release">View release status <span>↓</span></a>
+          <a class="text-link" href="https://arxiv.org/abs/2606.08700">Read the preprint <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/sidneibarbieri/autosut">Open the artifact <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+
+      <div class="boundary-figure" role="img" aria-label="Structured threat intelligence yields evidence that narrows the environment; analysts must commit the rest, and those commitments can change execution.">
+        <div class="stage muted">
+          <span class="stage-index">01</span>
+          <strong>Structured CTI</strong>
+          <small>five corpora, seven releases</small>
+        </div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="stage muted">
+          <span class="stage-index">02</span>
+          <strong>Evidence</strong>
+          <small>platform, software, vulnerability</small>
+        </div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="stage role-assumption">
+          <span class="stage-index">03</span>
+          <strong>Commitments</strong>
+          <small>what an analyst must add</small>
+        </div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="stage role-structure">
+          <span class="stage-index">04</span>
+          <strong>Consequence</strong>
+          <small>same constraints, different runs</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement" id="principle">
+      <p class="section-number">01 / Principle</p>
+      <h2>Intelligence narrows the environment.<br>It does not determine it.</h2>
+      <p>AutoSUT separates what structured fields support, what a declared rule derives and what an analyst commits, and reports each against an explicit denominator. A commitment never becomes evidence without the record showing it.</p>
+    </section>
+
+    <section class="method" id="method">
+      <p class="section-number">02 / Method</p>
+      <div class="method-grid">
+        <h2>One measurement contract.<br>Every number traceable.</h2>
+        <ol>
+          <li><span>Corpora</span>ATT&amp;CK Enterprise, Mobile and ICS, CAPEC, and FiGHT.</li>
+          <li><span>History</span>Seven Enterprise releases, pinned by SHA-256.</li>
+          <li><span>Policy</span>Declared routing rules, ablated under four fallback policies.</li>
+          <li><span>Comparison</span>Two blinded LLM judges from different model families, with disagreement retained.</li>
+          <li><span>Consequence</span>Controlled two-arm execution study.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="evidence" id="evidence">
+      <p class="section-number">03 / Evidence state</p>
+      <div class="evidence-line">
+        <div>
+          <strong>Version evidence is flat</strong>
+          <p>Across seven releases, software objects with a version signal stay between <span data-metric="longitudinalVersionMinPct">2.1</span>% and <span data-metric="longitudinalVersionMaxPct">2.8</span>%, and none carries a CPE identifier.</p>
+        </div>
+        <div>
+          <strong>Routing labels depend on policy</strong>
+          <p>Model-judge consensus places <span data-metric="judgePopulationCfPct">33.0</span>% of techniques in the container-feasible class, against <span data-metric="ablationcurrentcfpct">2.7</span>% under the conservative policy. Neither rate establishes execution feasibility.</p>
+        </div>
+        <div>
+          <strong>Choices change runs</strong>
+          <p>In one controlled surrogate study, two SUTs that satisfy the same measured CTI constraints execute 10 and 1 of ten steps of the same procedure.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo" id="demo">
+      <p class="section-number">04 / Docker replay</p>
+      <h2>Derive the environment, then replay and validate.</h2>
+      <p>First, the planning interface resolves the pinned C0045 plan into eleven requirements and maps them to the attacker side, the exposed boundary and the target system; planning ends with operational status not_run. Then an edited capture of an earlier reviewer run follows an infrastructure test and a ShadowRay surrogate through the validator. English narration uses a synthetic voice.</p>
+      <video controls preload="none" playsinline poster="assets/demos/posters/operational-demo.jpg" aria-label="AutoSUT environment map of C0045 and Docker replay validation">
+        <source src="assets/demos/operational-demo.mp4" type="video/mp4">
+        <track kind="captions" src="assets/demos/captions/operational-demo.vtt" srclang="en" label="English" default>
+      </video>
+      <details class="demo-transcript">
+        <summary>Read the narrated demo transcript</summary>
+        <p>AutoSUT derives the environment that a campaign needs. Its local planning interface loads the pinned procedural plan for campaign C0045, ShadowRay.</p>
+        <p>Resolve environment requirements verifies the content hash and derives eleven requirements. Linux is the selected platform, and platform coverage is complete. The banner states that service readiness and target effects still require a laboratory run.</p>
+        <p>The environment map groups the steps by where they run: one on the attacker side, two at the exposed boundary, and seven on the target system. Each zone lists what it must provide.</p>
+        <p>Requirements labelled rule come from declared rules, such as a reachable public-facing application. The others come directly from STIX fields. The table keeps each source and rationale.</p>
+        <p>Download planning JSON saves the verified input and the requirements. The operational status is not run: nothing was provisioned.</p>
+        <p>Running a campaign is a separate step. Next, an edited capture of an earlier controlled Docker replay.</p>
+        <p>From the artifact directory, run the replay and the validator shown here. This recording skips the idle time between results. The first run checks the Docker lab.</p>
+        <p>The evidence-backed row shows six out of six adapted actions. The ShadowRay surrogate shows evidence for ten out of ten actions. Look for controlled state contract OK.</p>
+        <p>The manifest check confirms that the released files match their recorded sizes and hashes.</p>
+      </details>
+      <p class="demo-help">With Docker running, enter the installed AutoSUT artifact directory. Run <code>bash artifact/run.sh</code> and then <code>bash artifact/validate.sh</code>.</p>
+      <p class="demo-help"><a href="assets/demos/autosut-blueprint-20s.mp4">Watch the blueprint synthesis trace</a>.</p>
+      <p class="demo-help">For the measured consequence study, <a href="assets/demos/autosut-evidence-walkthrough.mp4">watch the evidence walkthrough</a>. To inspect preserved claims, <a href="assets/demos/autosut-reviewer.webm">watch the reviewer dashboard recording</a>. Neither clip reruns the lab.</p>
+      <p class="demo-help">To use the released artifact, follow its <a href="https://anonymous.4open.science/r/autosut-artifact-2026-379C/README.md">reviewer instructions</a> and run <code>bash run_review_check.sh</code> from the extracted root. The live SUT workflow is separate.</p>
+      <details class="demo-transcript">
+        <summary>Read the blueprint synthesis transcript</summary>
+        <p>The released C0010 constraints file declares four requirements from STIX fields and curated rules. The synthesis command writes one Linux target host with a Docker recipe and a private lab network policy.</p>
+        <p>The generated blueprint retains the hash of its source constraints. This command produces a blueprint; it does not provision the host or execute the campaign. The separate consequence study compares two surrogate SUTs under the same constraints.</p>
+      </details>
+    </section>
+
+    <section class="release" id="release">
+      <p class="section-number">05 / Scientific release</p>
+      <h2>Reviewer package reproduced from a clean tree.</h2>
+      <p>One command regenerates measurement outputs and the reviewer dashboard, checks the registered evidence and runs the test suite. VM qualification is a separate workflow.</p>
+      <dl>
+        <div><dt>Paper</dt><dd>Revised manuscript in preparation</dd></div>
+        <div><dt>Artifact</dt><dd><a href="https://github.com/sidneibarbieri/autosut/tree/d6e1c85c15730c4989394c456948281eed8077c4">Public snapshot <code>d6e1c85</code></a>, reproduced from a fresh clone</dd></div>
+        <div><dt>Reproduction</dt><dd>One command; the consequence study needs Docker</dd></div>
+        <div><dt>arXiv</dt><dd><a href="https://arxiv.org/abs/2606.08700">2606.08700</a></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <span>AutoSUT research preview</span>
+    <span>Measure the environment requirements that structured threat intelligence leaves unspecified.</span>
+    <a href="https://sidneibarbieri.github.io/">Sidnei Barbieri</a>
+  </footer>
+</body>
+</html>

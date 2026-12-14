@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.413
+Start in the installed SOCpilot environment, run the policy example and save its output.
+
+00:00:06.940 --> 00:00:09.803
+This synthetic incident proposes two actions.
+
+00:00:10.513 --> 00:00:13.725
+The first rebuilds the host, the second isolates it.
+
+00:00:15.340 --> 00:00:17.315
+The example declares two rules.
+
+00:00:18.620 --> 00:00:22.645
+An investigator must collect evidence before rebuilding the host.
+
+00:00:23.325 --> 00:00:26.787
+For this incident, the policy also prohibits isolation.
+
+00:00:27.512 --> 00:00:29.600
+The checker reports both violations.
+
+00:00:32.072 --> 00:00:35.285
+The plan schedules the rebuild before collecting evidence.
+
+00:00:36.472 --> 00:00:39.685
+The proposed isolation also violates the second rule.
+
+00:00:41.495 --> 00:00:43.420
+Follow the edits back to the proposal.
+
+00:00:44.552 --> 00:00:49.340
+The repair removes isolation and inserts forensic collection before rebuilding.
+
+00:00:50.032 --> 00:00:53.458
+The resulting sequence is visible in the same output file.
+
+00:00:54.283 --> 00:00:57.108
+Finally, inspect the verdict on the repaired plan.
+
+00:00:59.433 --> 00:01:01.345
+The violations list is empty.
+
+00:01:02.020 --> 00:01:04.870
+A second repair leaves the sequence unchanged.
+
+00:01:05.540 --> 00:01:09.990
+This checks a plan against the declared policy before anyone acts on the host.
