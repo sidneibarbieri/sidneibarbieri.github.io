@@ -158,6 +158,7 @@ p { max-width: var(--measure); }
 .card .meta { font-size: .85rem; display: flex; flex-wrap: wrap; gap: .45rem .8rem; }
 .card .meta a { white-space: nowrap; }
 
+#streetlight { scroll-margin-top: clamp(4rem, 13rem - 17vw, 10rem); }
 ol.papers { list-style: none; margin: 0; padding: 0; }
 ol.papers li { padding: .95rem 0; border-bottom: 1px solid var(--rule); }
 ol.papers li:last-child { border-bottom: 0; }
@@ -248,6 +249,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   <div class="wrap">
     <p class="label"><span>01</span>Research</p>
     <h2>Three questions, one method: measure it, then make it reproducible.</h2>
+    <p><strong><a href="#streetlight">Streetlight</a></strong> · Do the systems most studied in security research also appear most often in exploitation records?
+    <a href="/assets/streetlight.pdf">Read the preprint (PDF)</a></p>
     <div class="themes">
       <div>
         <h3>Autonomous cyber defense</h3>
@@ -278,6 +281,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
         <p>A reproducible cybersecurity literature corpus and the tool that queries it: frozen
         SQLite snapshots identified by SHA-256, ranked search, author analytics and
         review-ready exports. Published at SBSeg 2026 in both the main and tools tracks.</p>
+        <p>Software registration filed with INPI on December 7, 2026 (BR 51 2026 012244-9).</p>
         <p class="meta">
           <a href="https://sidneibarbieri.github.io/topVenues/">Project page</a>
           <a href="https://github.com/sidneibarbieri/topVenues">Code</a>
