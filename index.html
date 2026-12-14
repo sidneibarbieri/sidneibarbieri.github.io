@@ -188,15 +188,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   dl.timeline dt { padding-top: .9rem; border-top: 1px solid var(--rule); }
   dl.timeline dd { border-top: 0; padding-top: .15rem; }
 }
-#wealthpilot .cards { grid-template-columns: 1fr; }
-@media (min-width: 54rem) {
-  #wealthpilot .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-#wealthpilot .card p { margin: 0; color: var(--ink); }
-#wealthpilot p { font-variant-numeric: tabular-nums; text-wrap: pretty; }
-#wealthpilot details { max-width: var(--measure); border-top: 1px solid var(--rule); }
-#wealthpilot summary { scroll-margin-top: clamp(4rem, 13rem - 17vw, 10rem); color: var(--accent); cursor: pointer; font-weight: 600; padding: .7rem 0; }
-#wealthpilot summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -345,6 +336,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
           <a href="https://doi.org/10.5753/sbseg.2025.11500">Paper</a>
         </p>
       </div>
+      <div class="card" id="wealthpilot">
+        <h3>WealthPilot</h3>
+        <p>Financial planning for households with variable income. Compare two scenarios to see how a change in income affects a monthly budget.</p>
+        <p class="meta"><a href="wealthpilot/en/">Project page</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -468,64 +464,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       <dd>MSc in Computer Science, ITA (2019) · BSc in Computer Science, URI (2009)
         <span>Specializations in cyber warfare (CIGE, 2020) and information systems management (2016).</span></dd>
     </dl>
-  </div>
-</section>
-
-<section id="wealthpilot" style="scroll-margin-top: clamp(4rem, 13rem - 17vw, 10rem)">
-  <div class="wrap">
-    <p class="label">Independent software project</p>
-    <h2>WealthPilot</h2>
-    <p>WealthPilot is a personal financial planning prototype for the web and command line. On Macs with Apple silicon, people can try a sample budget without answering questions or linking a bank account.</p>
-    <div class="cards">
-      <div class="card">
-        <h3>When does zero matter?</h3>
-        <p>“I have no debt payments” records zero. Skipping the question leaves the amount unknown. If two answers conflict, the planner asks for a review before calculating the monthly balance.</p>
-      </div>
-      <div class="card">
-        <h3>What if income falls?</h3>
-        <p>With expenses of R$2,100 and income of R$3,000, the household has R$900 left. If income falls to R$1,800, the shortfall is R$300. The next step is to check which bills fall due before the next payment arrives.</p>
-      </div>
-      <div class="card">
-        <h3>How do I track a goal?</h3>
-        <p>The user sets a spending limit and schedules a review. At month end, the planner compares reported spending with the current target. Completing the review alone does not establish that the user saved money.</p>
-      </div>
-    </div>
-    <p><strong>Research question.</strong> Does asking first about the amount most likely to change a decision help households with variable income avoid late payments? This hypothesis still requires a study with participants.</p>
-    <details>
-      <summary>How was the interview tested?</summary>
-      <p>The test combined three income levels, three languages and two statement orders. For each of three expense categories (essentials, debt payments and other spending), the input omitted the amount, reported zero, specified a positive amount or gave conflicting values.</p>
-      <p>Of 1,152 combinations, 144 had complete data. The monthly balance matched the expected calculation in all 144. In the remaining 1,008, the evidence was incomplete or inconsistent. The planner withheld the balance and identified every expense requiring clarification. These counts include repeated synthetic statements and do not measure outcomes for real households.</p>
-    </details>
-    <details>
-      <summary>How does the planner avoid counting card purchases twice?</summary>
-      <p>WealthPilot imported 97 synthetic transactions and two card statements from Pluggy Sandbox. The test reconciled seven of eight entries for November 2026.</p>
-      <p>Three purchases added up to the amount debited for the card bill. Without a matching payment record from the provider, the planner kept the debit open and blocked the use of the partial balance. The test recorded a separate manual figure.</p>
-      <p>In a local simulation, a single payment matching the card, date and amount allowed the review to finish. Each purchase counted once. Two possible matches or a payment on another card left the debit unresolved.</p>
-      <p>Another simulation presented the same transaction as both a purchase and a payment. The planner requested a fresh import. Identical copies count once.</p>
-    </details>
-    <details>
-      <summary>Does finishing a task mean understanding the result?</summary>
-      <p>Someone can find the monthly forecast and mistake it for money available today. The study protocol asks people to explain the result in their own words. An observer records whether the explanation was correct, incorrect or unassessed.</p>
-      <p>All four fictional records showed a completed task. Two of the three assessed explanations were correct. Only one record combined unassisted completion with a correct explanation. This test checks the arithmetic. A study with users is still pending.</p>
-    </details>
-    <details>
-      <summary>Why check whether a larger emergency fund lowers the score?</summary>
-      <p>A reversed rule can reward a shortfall in savings. In a test designed to expose this error, increasing the reserve from one to two months of expenses cut the score from 50 to 20 points. The planner flagged the decrease for review.</p>
-      <p>We paired 36 synthetic rules with three reserve targets. The checker detected decreases in 68 of 108 scenarios. Its findings agreed in every case with a comparison across 25 reserve levels per scenario. A separate calculation using exact fractions confirmed all 2,700 displayed scores.</p>
-      <p>We deliberately included reversed rules. The test cannot estimate error rates in real spreadsheets or validate the weights for use with clients.</p>
-    </details>
-    <details>
-      <summary>Did returning participants get another projection?</summary>
-      <p>In a simulation with five fictional participants, four reached the end of the seven-day observation period. Three of those four started another assessment and one obtained a new projection within the period. The fifth was still under observation.</p>
-      <p>The dashboard distinguishes manual entry, a prefilled example, use of both methods and incomplete source information. Each person counts once. Manual entry can include help.</p>
-    </details>
-    <details>
-      <summary>How does the pilot measure outcomes and costs?</summary>
-      <p>The dashboard compares each participant’s two latest monthly records if they cover consecutive months. It tracks increases, decreases and unchanged values for monthly surplus or shortfall, cash on hand, savings, debt and emergency reserves. Each comparison requires both values.</p>
-      <p>In a fictional test, two people received three assessments. One marked a plan action complete. The R$12 spent on AI and Open Finance amounted to R$4 per assessment, R$6 per person served and R$12 per person reporting a completed action.</p>
-      <p>An assessment counts when the planner can first calculate a monthly balance. The last average uses the current status of linked actions, even after the period ends. It is unavailable if no actions are complete.</p>
-      <p>Actual costs and the effects on household finances remain unmeasured. Thresholds, score weights and referral criteria await approval.</p>
-    </details>
   </div>
 </section>
 

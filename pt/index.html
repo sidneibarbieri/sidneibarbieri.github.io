@@ -189,15 +189,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   dl.timeline dt { padding-top: .9rem; border-top: 1px solid var(--rule); }
   dl.timeline dd { border-top: 0; padding-top: .15rem; }
 }
-#wealthpilot .cards { grid-template-columns: 1fr; }
-@media (min-width: 54rem) {
-  #wealthpilot .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-#wealthpilot .card p { margin: 0; color: var(--ink); }
-#wealthpilot p { font-variant-numeric: tabular-nums; text-wrap: pretty; }
-#wealthpilot details { max-width: var(--measure); border-top: 1px solid var(--rule); }
-#wealthpilot summary { scroll-margin-top: clamp(4rem, 13rem - 17vw, 10rem); color: var(--accent); cursor: pointer; font-weight: 600; padding: .7rem 0; }
-#wealthpilot summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -345,6 +336,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
           <a href="https://doi.org/10.5753/sbseg.2025.11500">Artigo</a>
         </p>
       </div>
+      <div class="card" id="wealthpilot">
+        <h3>WealthPilot</h3>
+        <p>Planejamento financeiro para famílias com renda variável. Compare dois cenários e veja como uma mudança na renda afeta o orçamento.</p>
+        <p class="meta"><a href="../wealthpilot/">Página do projeto</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -468,64 +464,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       <dd>Mestrado em Ciência da Computação, ITA (2019) · Bacharelado em Ciência da Computação, URI (2009)
         <span>Especializações em guerra cibernética (CIGE, 2020) e gestão de sistemas de informação (2016).</span></dd>
     </dl>
-  </div>
-</section>
-
-<section id="wealthpilot" style="scroll-margin-top: clamp(4rem, 13rem - 17vw, 10rem)">
-  <div class="wrap">
-    <p class="label">Projeto independente de software</p>
-    <h2>WealthPilot</h2>
-    <p>O WealthPilot é um protótipo de planejamento financeiro pessoal para a Web e a linha de comando. No Mac com Apple Silicon, é possível testar um orçamento fictício sem preencher a entrevista nem conectar um banco.</p>
-    <div class="cards">
-      <div class="card">
-        <h3>Quando zero faz diferença?</h3>
-        <p>“Não pago parcelas” registra R$&nbsp;0. “Deixar para depois” mantém o valor em aberto. Se duas respostas se contradizem, o planejador pede uma revisão antes de calcular quanto sobra.</p>
-      </div>
-      <div class="card">
-        <h3>E se a renda cair?</h3>
-        <p>Com gastos de R$&nbsp;2.100, sobram R$&nbsp;900 quando a renda é de R$&nbsp;3.000. Se ela cair para R$&nbsp;1.800, faltam R$&nbsp;300. O próximo passo é conferir quais contas vencem antes da próxima entrada.</p>
-      </div>
-      <div class="card">
-        <h3>Como acompanhar a meta?</h3>
-        <p>A pessoa escolhe um limite de gastos e agenda a revisão. No fechamento, compara o que declarou com a meta atual. Concluir a revisão, por si só, não comprova economia.</p>
-      </div>
-    </div>
-    <p><strong>Pergunta de pesquisa.</strong> Perguntar primeiro pelo valor que pode mudar uma decisão ajuda famílias com renda variável a evitar atrasos nos pagamentos? Ainda precisamos testar essa hipótese com participantes.</p>
-    <details>
-      <summary>Como a entrevista foi testada?</summary>
-      <p>O teste combinou três rendas, três idiomas e duas ordens de apresentação. Para cada um dos três grupos de despesas (essenciais, parcelas e outros gastos), o relato omitiu o valor, declarou zero, informou um valor positivo ou apresentou valores contraditórios.</p>
-      <p>Das 1.152 combinações, 144 tinham dados completos. Em todas elas, o resultado mensal coincidiu com a conta esperada. Nas outras 1.008, faltavam dados consistentes. O sistema deixou o resultado em aberto e identificou todas as despesas a esclarecer. A contagem inclui repetições de relatos sintéticos e não mede o desempenho com pessoas reais.</p>
-    </details>
-    <details>
-      <summary>Como evitar contar as compras e a fatura duas vezes?</summary>
-      <p>O WealthPilot importou 97 movimentações fictícias e duas faturas da Pluggy Sandbox. Dos oito lançamentos de novembro de 2026, sete foram conciliados.</p>
-      <p>Três compras somavam o valor do débito da fatura. Sem confirmação do pagamento pelo provedor, o sistema manteve o débito pendente e bloqueou o uso do saldo parcial. O teste registrou um valor declarado à parte.</p>
-      <p>Em simulação local, um único pagamento do mesmo cartão, dia e valor permitiu concluir a revisão. Cada compra contou uma vez. Com dois pagamentos possíveis ou um pagamento de outro cartão, a pendência permaneceu.</p>
-      <p>Outra simulação apresentou duas versões do mesmo lançamento, uma como compra e outra como pagamento. O sistema pediu uma nova consulta. Cópias idênticas contam uma vez.</p>
-    </details>
-    <details>
-      <summary>Concluir a tarefa significa entender o resultado?</summary>
-      <p>Uma pessoa pode encontrar a previsão do mês e confundi-la com o dinheiro disponível hoje. Por isso, o roteiro pede que ela explique o resultado com as próprias palavras. O observador registra se a explicação está correta, incorreta ou ficou sem avaliação.</p>
-      <p>Em quatro fichas fictícias, todas as tarefas foram concluídas. Das três explicações avaliadas, duas estavam corretas. Só uma ficha combinou conclusão sem ajuda e explicação correta. O teste verifica a contagem. Ainda falta observar pessoas usando o planejador.</p>
-    </details>
-    <details>
-      <summary>Por que testar se a nota cai quando a reserva aumenta?</summary>
-      <p>Uma regra invertida pode premiar a falta de reserva. Em um exemplo criado para expor esse erro, aumentar a reserva de um para dois meses de despesas fez a nota cair de 50 para 20 pontos. O sistema sinalizou a queda para revisão.</p>
-      <p>Combinamos 36 regras fictícias com três metas de reserva. O verificador detectou quedas em 68 dos 108 cenários e concordou em todos com uma comparação em 25 níveis de reserva por cenário. Um cálculo separado com frações exatas confirmou as 2.700 notas exibidas.</p>
-      <p>Incluímos regras invertidas de propósito. O ensaio não estima a frequência de erros em planilhas reais nem valida os pesos para uso com clientes.</p>
-    </details>
-    <details>
-      <summary>Quem voltou conseguiu fazer outra previsão?</summary>
-      <p>Em uma simulação com cinco participantes fictícios, quatro completaram os sete dias de observação. Três desses quatro iniciaram outra tentativa e um obteve uma nova previsão dentro do prazo. O quinto ainda estava em observação.</p>
-      <p>O painel distingue preenchimento manual, uso do exemplo pronto, uso de ambos e origem incompleta. Cada pessoa conta uma vez. Preencher os valores manualmente pode envolver ajuda.</p>
-    </details>
-    <details>
-      <summary>Como o piloto mede resultados e custos?</summary>
-      <p>O painel compara os dois últimos fechamentos de cada participante se os meses forem consecutivos. Registra se o resultado do mês, o saldo em caixa, a poupança, as dívidas e a reserva subiram, caíram ou ficaram iguais. Cada comparação exige os dois valores.</p>
-      <p>Em um teste fictício, duas pessoas receberam três diagnósticos. Uma delas marcou uma ação como concluída. Os R$&nbsp;12 de IA e Open Finance equivalem a R$&nbsp;4 por diagnóstico, R$&nbsp;6 por pessoa atendida e R$&nbsp;12 por pessoa com ação concluída.</p>
-      <p>O diagnóstico conta quando o sistema consegue calcular o resultado mensal pela primeira vez. A última média usa o estado atual das ações, mesmo após o período. Sem ações concluídas, ela fica indisponível.</p>
-      <p>Custos reais e efeitos nas finanças das famílias ainda precisam de avaliação. Os limites, os pesos da pontuação e os critérios de encaminhamento aguardam aprovação.</p>
-    </details>
   </div>
 </section>
 

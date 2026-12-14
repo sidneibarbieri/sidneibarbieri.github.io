@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  --page: #f8f8f3;
+  --ink: #102c35;
+  --muted: #455d63;
+  --green: #086656;
+  --loss: #ac411a;
+  --line: #cddbd7;
+  --card: white;
+  --track: #eef2ef;
+  --label: white;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b1e23;
+    --ink: #edf6f4;
+    --muted: #bfd3d2;
+    --green: #7de4be;
+    --loss: #ffad87;
+    --line: #3d575d;
+    --card: #142c33;
+    --track: #263f44;
+    --label: #092a24;
+  }
+}
+* { box-sizing: border-box }
+body { margin: auto; width: min(90%, 68rem); font: 1rem/1.6 system-ui,sans-serif; color: var(--ink); background: var(--page) }
+a, summary { color: var(--green); font-weight: 600; text-underline-offset: .25em }
+a { display: inline-flex; align-items: center; min-height: 44px }
+:focus-visible, input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px }
+header, footer, nav, .brand, .row { display: flex; align-items: center; justify-content: space-between; gap: .65rem; flex-wrap: wrap }
+header, footer { padding: 1rem 0 }
+nav { gap: 1.5rem }
+.brand { font-weight: 750; font-size: 1.35rem; letter-spacing: -.05em }
+section { border-top: 1px solid var(--line); padding: clamp(2rem, 6vw, 5rem) 0 }
+.intro, .steps { display: grid; gap: 2rem }
+.intro { align-items: center }
+h1, h2, h3, p { margin: 0; text-wrap: pretty }
+h1, h2 { font-family: Georgia,serif; font-weight: 500; line-height: 1.05; letter-spacing: -.045em; margin: .35em 0 }
+h1 { font-size: clamp(2.5rem,6vw,5rem); text-wrap: balance }
+h2 { font-size: clamp(2rem,4vw,3rem); margin-bottom: .8em }
+h3 { font-size: 1.25rem; line-height: 1.25; margin: .75rem 0 }
+p { color: var(--muted); max-width: 66ch }
+.intro > div p { font-size: 1.15rem; max-width: 42ch }
+small, article span { color: var(--green); text-transform: uppercase; font-weight: 700; letter-spacing: .09em; font-size: .78rem }
+.go { margin-top: 1.5rem; border-bottom: 2px solid; text-decoration: none }
+fieldset { margin: 0; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: 0 12px 30px #122d3510; padding: clamp(1rem,3vw,2rem); border-radius: 1.25rem; display: grid; grid-template-columns: 1fr 1fr; font-variant-numeric: tabular-nums }
+legend, input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+fieldset small, .scenario { grid-column: 1/-1 }
+fieldset small { margin-bottom: 1rem }
+label { cursor: pointer; font-size: .95rem; background: var(--track); padding: .7rem .25rem; text-align: center; font-weight: 600; border-radius: .6rem; display: grid; align-items: center }
+input:checked + label { background: var(--green); color: var(--label) }
+.scenario { display: none }
+#typical:checked ~ .normal, #lower:checked ~ .low { display: block }
+.row { margin-top: 1rem }
+.track { background: var(--track); margin-top: .35rem }
+.track, .track div { border-radius: 1rem; height: .8rem }
+.track div { background: var(--green) }
+.costs div { background: var(--muted); width: 70% }
+.result { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; font-size: clamp(1.45rem,3vw,2rem); letter-spacing: -.04em; color: var(--green); font-weight: 700 }
+.low .result { color: var(--loss) }
+.scenario p { min-height: 3.2em }
+#evidence { max-width: 48rem; margin: auto }
+#evidence p { margin-bottom: 1.25rem }
+details, footer { border-top: 1px solid var(--line) }
+summary { padding: 1rem 0; cursor: pointer }
+@media (min-width: 52rem) {
+  .intro { grid-template-columns: 1.2fr 1fr; gap: 6% }
+  .steps { grid-template-columns: repeat(3,1fr) }
+}
