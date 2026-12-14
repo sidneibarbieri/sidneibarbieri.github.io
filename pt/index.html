@@ -159,7 +159,6 @@ p { max-width: var(--measure); }
 .card .meta { font-size: .85rem; display: flex; flex-wrap: wrap; gap: .45rem .8rem; }
 .card .meta a { white-space: nowrap; }
 
-#streetlight { scroll-margin-top: clamp(4rem, 13rem - 17vw, 10rem); }
 ol.papers { list-style: none; margin: 0; padding: 0; }
 ol.papers li { padding: .95rem 0; border-bottom: 1px solid var(--rule); }
 ol.papers li:last-child { border-bottom: 0; }
@@ -189,6 +188,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   dl.timeline dt { padding-top: .9rem; border-top: 1px solid var(--rule); }
   dl.timeline dd { border-top: 0; padding-top: .15rem; }
 }
+.other-projects { margin-top: 1.5rem; opacity: .8; }
 </style>
 </head>
 <body>
@@ -241,8 +241,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   <div class="wrap">
     <p class="label"><span>01</span>Pesquisa</p>
     <h2>Três perguntas, um método: medir e depois tornar reprodutível.</h2>
-    <p><strong><a href="#streetlight">Streetlight</a></strong> · Os sistemas mais estudados em cibersegurança são os que mais aparecem nos registros de exploração de vulnerabilidades?
-    <a href="/assets/streetlight.pdf">Ler o preprint (PDF)</a></p>
     <div class="themes">
       <div>
         <h3>Defesa cibernética autônoma</h3>
@@ -336,12 +334,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
           <a href="https://doi.org/10.5753/sbseg.2025.11500">Artigo</a>
         </p>
       </div>
-      <div class="card" id="wealthpilot">
-        <h3>WealthPilot</h3>
-        <p>Planejamento financeiro para famílias com renda variável. Compare dois cenários e veja como uma mudança na renda afeta o orçamento.</p>
-        <p class="meta"><a href="../wealthpilot/">Página do projeto</a></p>
-      </div>
     </div>
+    <p class="other-projects">Fora da pesquisa em segurança: <a href="../wealthpilot/">WealthPilot</a>, planejamento financeiro para famílias com renda variável.</p>
   </div>
 </section>
 
@@ -355,7 +349,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
         <div class="paper-title">Under the Streetlight: Comparing Security Research Attention with Exploitation Records</div>
         <div class="paper-authors">Sidnei Barbieri, Ágney Lopes Roth Ferraz</div>
         <div class="paper-venue">Preprint · <a href="/assets/streetlight.pdf">Ler artigo (PDF, em inglês)</a></div>
-        <p>O Streetlight analisa 6.098 artigos. Entre os estudos classificados em oito categorias, equipamentos de perímetro de rede representam 6,0% com Qwen e 6,5% com Mistral. Nas mesmas categorias, esses equipamentos concentram 17,2% dos registros do catálogo da CISA e 2,0% dos registros do Google Project Zero.</p>
       </li>
       <li>
         <div class="paper-title">TopVenues: A Reproducible Corpus and Tooling Substrate for Cybersecurity Literature Reviews</div>
@@ -470,11 +463,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
 <section id="contact">
   <div class="wrap">
     <p class="label"><span>06</span>Contato</p>
-    <h2>Colaborações são bem-vindas; cada liberação segue a evidência.</h2>
-    <p>Meu software de pesquisa nasce do trabalho em defesa cibernética reprodutível e autônoma
-    e é liberado quando evidência, licenciamento e privacidade passam pela validação. Propostas de
-    colaboração em pesquisa, apoio institucional, licenciamento e transferência de tecnologia são
-    bem-vindas por e-mail.</p>
+    <h2>Colaborações são bem-vindas.</h2>
+    <p>Propostas de colaboração em pesquisa, apoio institucional, licenciamento e transferência de tecnologia são bem-vindas por e-mail.</p>
     <div class="links">
       <a href="mailto:sidneibarbieri@gmail.com">sidneibarbieri@gmail.com</a>
       <a href="https://github.com/sidneibarbieri">github.com/sidneibarbieri</a>
