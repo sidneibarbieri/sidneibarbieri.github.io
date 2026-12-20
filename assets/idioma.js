@@ -1,4 +1,4 @@
-// Na primeira visita, cada página leva quem lê em outro idioma à versão equivalente.
+// A raiz detecta o idioma. Links diretos para /pt/ sempre abrem em português.
 // A troca feita no seletor fica guardada e passa a valer sobre o idioma do navegador.
 (function () {
   var seletor = document.querySelector("a[data-idioma]");
@@ -17,9 +17,19 @@
   if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
 
   var doNavegador = (navigator.language || "en").toLowerCase().indexOf("pt") === 0 ? "pt" : "en";
-  if ((escolhido() || doNavegador) === seletor.dataset.idioma) location.replace(seletor.href + location.hash);
+  if (seletor.dataset.idioma === "pt" && (escolhido() || doNavegador) === "pt") {
+    location.replace(seletor.href + location.hash);
+    return;
+  }
   if (seletor.hasAttribute("data-preservar-secao")) {
-    function sincronizarSecao() { seletor.hash = location.hash; }
+    var links = document.querySelectorAll('nav a[href^="#"]');
+    function sincronizarSecao() {
+      seletor.hash = location.hash;
+      links.forEach(function (link) {
+        if (link.hash === location.hash) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
     sincronizarSecao();
     window.addEventListener("hashchange", sincronizarSecao);
   }

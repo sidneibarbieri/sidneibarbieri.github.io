@@ -81,7 +81,11 @@ header .wrap {
 header strong { font-size: 1rem; letter-spacing: -.02em; }
 nav { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
 nav a { color: var(--ink); font-size: .88rem; font-weight: 520; padding: .55rem 0; }
-nav a:hover { color: var(--accent); }
+nav a:hover, nav a[aria-current] {
+  color: var(--accent);
+  text-decoration: underline 2px var(--brass);
+  text-underline-offset: .35em;
+}
 nav a.idioma { border: 1px solid var(--rule); border-radius: 6px; padding: .28rem .7rem; }
 [id] { scroll-margin-top: 4rem; }
 body { overflow-wrap: anywhere; }
@@ -91,6 +95,8 @@ body { overflow-wrap: anywhere; }
               linear-gradient(115deg, #071629, #102f56);
   color: #fafcff;
   --accent: var(--gold);
+  border-image: linear-gradient(90deg, #805914, var(--gold), #805914) 1;
+  border-bottom: 2px solid transparent;
   padding: clamp(2rem, 4vw, 4rem) 0;
 }
 .hero .wrap {
@@ -160,7 +166,16 @@ p { max-width: var(--measure); }
 }
 .card p { color: var(--slate); font-size: .93rem; margin: 0 0 .8rem; }
 .card .meta { font-size: .85rem; display: flex; flex-wrap: wrap; gap: .45rem .8rem; }
-.card .meta a { overflow-wrap: anywhere; }
+.card .meta a, .paper-venue a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-weight: 560;
+  text-decoration: underline;
+  text-decoration-color: var(--brass);
+  text-underline-offset: .24em;
+  overflow-wrap: anywhere;
+}
 
 ol.papers { list-style: none; margin: 0; padding: 0; }
 ol.papers li { padding: .95rem 0; border-bottom: 1px solid var(--rule); }
@@ -206,7 +221,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
 @media (max-width: 600px) {
   header strong { display: none; }
   nav { display: grid; width: 100%; grid-template-columns: repeat(3, 1fr); gap: 0 .25rem; }
-  nav a { text-align: center; font-size: .84rem; }
+  nav a, nav a.idioma {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .25rem 0;
+    font-size: .84rem;
+  }
   .links { display: grid; grid-template-columns: repeat(6, 1fr); }
   .links a { grid-column: span 2; justify-content: center; padding-inline: .3rem; }
   .links a:nth-last-child(-n+2) { grid-column: span 3; }
