@@ -18,4 +18,9 @@
 
   var doNavegador = (navigator.language || "en").toLowerCase().indexOf("pt") === 0 ? "pt" : "en";
   if ((escolhido() || doNavegador) === seletor.dataset.idioma) location.replace(seletor.href + location.hash);
+  if (seletor.hasAttribute("data-preservar-secao")) {
+    function sincronizarSecao() { seletor.hash = location.hash; }
+    sincronizarSecao();
+    window.addEventListener("hashchange", sincronizarSecao);
+  }
 })();

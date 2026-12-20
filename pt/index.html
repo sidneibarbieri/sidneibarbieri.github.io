@@ -17,179 +17,7 @@
 <meta property="og:url" content="https://sidneibarbieri.github.io/pt/">
 <meta property="og:image" content="https://sidneibarbieri.github.io/assets/portrait.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310233F'/%3E%3Ctext x='16' y='22' font-family='Inter,Helvetica,Arial' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'%3ESB%3C/text%3E%3C/svg%3E">
-<style>
-@font-face {
-  font-family: "Inter";
-  src: url("assets/fonts/InterVariable-latin.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-:root {
-  --ink: #10233F;
-  --slate: #667085;
-  --accent: #2867B2;
-  --rule: #E2E8F0;
-  --surface: #F6F8FB;
-  --paper: #FFFFFF;
-  --measure: 62ch;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #E8EDF4;
-    --slate: #9AA7B8;
-    --accent: #6FA3E0;
-    --rule: #22364F;
-    --surface: #122238;
-    --paper: #0B1627;
-  }
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.62;
-  -webkit-font-smoothing: antialiased;
-}
-
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-
-.skip {
-  position: absolute;
-  left: -9999px;
-}
-.skip:focus {
-  left: 1rem;
-  top: 1rem;
-  z-index: 10;
-  background: var(--paper);
-  padding: .6rem 1rem;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-}
-
-.wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule);
-}
-header .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 60px;
-  flex-wrap: wrap;
-}
-header strong { font-size: .95rem; letter-spacing: -.01em; }
-nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
-nav a { color: var(--slate); font-size: .88rem; }
-nav a:hover { color: var(--ink); }
-nav a.idioma { border: 1px solid var(--line, #d8dde4); border-radius: 4px; padding: 2px 8px; }
-
-.hero { padding: clamp(3rem, 7vw, 5.5rem) 0 2.6rem; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: start; }
-h1 {
-  font-size: clamp(2.1rem, 5.4vw, 3.15rem);
-  line-height: 1.06;
-  letter-spacing: -.028em;
-  margin: 0 0 .7rem;
-  font-weight: 640;
-}
-.role { color: var(--accent); font-weight: 600; font-size: 1.02rem; margin: 0 0 .9rem; }
-.lede { font-size: 1.1rem; max-width: var(--measure); margin: 0 0 1.4rem; color: var(--ink); }
-.affiliation { color: var(--slate); font-size: .95rem; margin: 0 0 1.5rem; max-width: var(--measure); }
-.portrait {
-  width: 220px;
-  height: 275px;
-  border-radius: 12px;
-  object-fit: cover;
-  object-position: 50% 42%;
-  border: 1px solid var(--rule);
-}
-.links { display: flex; flex-wrap: wrap; gap: .55rem; }
-.links a {
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: .32rem .85rem;
-  font-size: .87rem;
-  color: var(--ink);
-}
-.links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-section { padding: 2.6rem 0; border-top: 1px solid var(--rule); }
-.label {
-  font-size: .74rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--slate);
-  font-weight: 700;
-  margin: 0 0 1.2rem;
-}
-.label span { color: var(--accent); margin-right: .6rem; }
-h2 { font-size: 1.5rem; letter-spacing: -.018em; margin: 0 0 1rem; font-weight: 640; }
-h3 { font-size: 1.02rem; margin: 0 0 .35rem; font-weight: 640; letter-spacing: -.01em; }
-p { max-width: var(--measure); }
-
-.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.6rem; }
-.themes p { color: var(--slate); font-size: .95rem; margin: 0; }
-
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-.card {
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  padding: 1.15rem 1.25rem;
-  background: var(--surface);
-}
-.card p { color: var(--slate); font-size: .93rem; margin: 0 0 .8rem; }
-.card .meta { font-size: .85rem; display: flex; flex-wrap: wrap; gap: .45rem .8rem; }
-.card .meta a { white-space: nowrap; }
-
-ol.papers { list-style: none; margin: 0; padding: 0; }
-ol.papers li { padding: .95rem 0; border-bottom: 1px solid var(--rule); }
-ol.papers li:last-child { border-bottom: 0; }
-.paper-title { font-weight: 600; letter-spacing: -.01em; }
-.paper-authors, .paper-venue { color: var(--slate); font-size: .9rem; }
-.paper-venue a { margin-left: .7rem; }
-.year { color: var(--slate); font-size: .8rem; letter-spacing: .1em; font-weight: 700; margin: 1.4rem 0 .2rem; }
-
-figure { margin: 0; }
-figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); display: block; }
-figcaption { color: var(--slate); font-size: .88rem; margin-top: .6rem; }
-.talk { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1.8rem; align-items: center; }
-
-dl.timeline { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: .2rem 1.5rem; }
-dl.timeline dt { color: var(--slate); font-size: .88rem; padding-top: .55rem; }
-dl.timeline dd { margin: 0; padding: .55rem 0; border-top: 1px solid var(--rule); }
-dl.timeline dd span { display: block; color: var(--slate); font-size: .9rem; }
-
-footer { border-top: 1px solid var(--rule); padding: 1.8rem 0 3rem; color: var(--slate); font-size: .86rem; }
-footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-
-@media (max-width: 720px) {
-  .hero .wrap { grid-template-columns: 1fr; }
-  .portrait { width: 144px; height: 180px; }
-  .talk { grid-template-columns: 1fr; }
-  dl.timeline { grid-template-columns: 1fr; gap: 0; }
-  dl.timeline dt { padding-top: .9rem; border-top: 1px solid var(--rule); }
-  dl.timeline dd { border-top: 0; padding-top: .15rem; }
-}
-.other-projects { margin-top: 1.5rem; opacity: .8; }
-</style>
+<link rel="stylesheet" href="../assets/profile.css">
 </head>
 <body>
 <a class="skip" href="#main">Ir para o conteúdo</a>
@@ -203,7 +31,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       <a href="#publications">Publicações</a>
       <a href="#background">Trajetória</a>
       <a href="#contact">Contato</a>
-      <a class="idioma" href="../" hreflang="en" lang="en" data-idioma="en">English</a>
+      <a class="idioma" href="../" hreflang="en" lang="en" data-preservar-secao data-idioma="en">English</a>
     </nav>
   </div>
 </header>
@@ -212,16 +40,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
 
 <div class="hero">
   <div class="wrap">
+    <picture>
+      <source srcset="../assets/portrait.webp" type="image/webp">
+      <img class="portrait" src="../assets/portrait.jpg" width="220" height="275" alt="Retrato de Sidnei Barbieri">
+    </picture>
     <div>
       <h1>Sidnei Barbieri</h1>
-      <p class="role">Inteligência de ameaças · Defesa cibernética autônoma · Emulação de adversários · Segurança de IA/LLM</p>
-      <p class="lede">Construo e avalio sistemas de defesa cibernética assistidos por IA, ligando
-      inteligência de ameaças cibernéticas, emulação de adversários, ambientes de SOC e
-      experimentação reprodutível em segurança. Cada resultado publicado vem com evidência
-      auditável e um caminho documentado de reprodução.</p>
-      <p class="affiliation">Tese de doutorado em Ciência da Computação defendida e aprovada no Instituto
-      Tecnológico de Aeronáutica (ITA) em novembro de 2026. Foi pesquisador visitante no CyLab,
-      Carnegie Mellon University. Oficial do Exército Brasileiro.</p>
+      <p class="role">Defesa cibernética autônoma · Segurança de IA e de modelos de linguagem</p>
+      <p class="lede">Desenvolvo e testo sistemas de defesa com IA para centros de operações de segurança.
+      Uso inteligência de ameaças para emular adversários e documento como reproduzir os experimentos.</p>
+      <p class="affiliation">Sou oficial do Exército Brasileiro e fui pesquisador visitante no CyLab da Carnegie Mellon University.
+      Minha tese de doutorado em Ciência da Computação foi aprovada em novembro de 2026 no Instituto Tecnológico de Aeronáutica (ITA).</p>
       <div class="links">
         <a href="mailto:sidneibarbieri@gmail.com">E-mail</a>
         <a href="https://github.com/sidneibarbieri">GitHub</a>
@@ -230,10 +59,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
         <a href="https://www.linkedin.com/in/sidnei-barbieri-157195137/">LinkedIn</a>
       </div>
     </div>
-    <picture>
-      <source srcset="../assets/portrait.webp" type="image/webp">
-      <img class="portrait" src="../assets/portrait.jpg" width="220" height="275" alt="Retrato de Sidnei Barbieri">
-    </picture>
   </div>
 </div>
 
