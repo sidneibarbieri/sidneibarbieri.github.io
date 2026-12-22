@@ -1,17 +1,17 @@
 # Práticas em notebook
 
-Um notebook por estudo de caso, com os mesmos passos que o capítulo percorre no
-Kibana: a consulta ingênua que cai na isca, a pergunta refinada que responde à
-hipótese, os pivôs e a conferência das respostas contra o gabarito.
+Os três cadernos investigam os mesmos registros do capítulo. Execute as células em ordem. A conferência automática compara as respostas ao gabarito antes do exercício final.
 
-```bash
-cd cenario && python3 gerar.py     # escreve saida/aurora-telecom.json e saida/gabarito.json
-cd ../notebooks
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/jupyter lab              # abra caso1.ipynb, caso2.ipynb, caso3.ipynb
-```
+## No navegador
 
-Os notebooks leem a evidência de `../cenario/saida/`. Eles não dependem do
-Kibana nem da plataforma: servem para quem prefere o caderno, e para conferir em
-casa o que foi feito na tela durante o minicurso. A última célula de cada um
-compara o resultado obtido com o gabarito e imprime `ok` ou `ERRO` por pergunta.
+Use os links de execução da página do minicurso. A primeira célula baixa o módulo de apoio e os dados sintéticos quando faltam no ambiente.
+
+## Na sua máquina
+
+Na pasta com os arquivos .ipynb e requirements.txt, execute os comandos abaixo.
+
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements.txt
+    .venv/bin/jupyter lab
+
+Para trabalhar sem internet após a instalação, mantenha eventos.py junto dos cadernos e extraia aurora-evidencia.zip em ../cenario/saida/. Confira se a pasta contém aurora-telecom.json e gabarito.json. O Kibana e o Hikari são opcionais.

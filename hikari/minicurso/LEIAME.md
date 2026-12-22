@@ -3,7 +3,7 @@
 | Arquivo | O que é |
 |---|---|
 | `capitulo-threat-hunting-na-pratica.pdf` | capítulo no formato dos minicursos da SBC |
-| `slides-threat-hunting-na-pratica.pdf` | apresentação 16:9 exportada do Keynote, sem notas de fala |
+| `slides-threat-hunting-na-pratica.pdf` | apresentação técnica de Sidnei Barbieri e Ágney Lopes Roth Ferraz em formato 16:9 |
 | `notebooks/` | um caderno por estudo de caso, em `pandas`, com conferência do gabarito |
 | `../assets/demos/aula-caso*.mp4` | três aulas narradas, com legendas, do caso completo |
 | `../assets/demos/hikari-demo-caso*.webm` | três soluções guiadas gravadas numa instalação isolada |
