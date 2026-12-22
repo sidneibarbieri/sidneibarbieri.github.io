@@ -3,103 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>WealthPilot | Household financial planning</title>
-  <meta name="description" content="Financial planning for households with variable income. Compare two scenarios to see how a change in income affects a monthly budget.">
+  <title>WealthPilot | Know what to do first with your money</title>
+  <meta name="description" content="Answer six questions, get a score from 0 to 100 and find out what to do first. Financial planning for households, now in testing.">
   <link rel="canonical" href="https://sidneibarbieri.github.io/wealthpilot/en/">
   <link rel="alternate" hreflang="pt-BR" href="https://sidneibarbieri.github.io/wealthpilot/">
   <link rel="alternate" hreflang="en" href="https://sidneibarbieri.github.io/wealthpilot/en/">
   <link rel="alternate" hreflang="x-default" href="https://sidneibarbieri.github.io/wealthpilot/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WealthPilot | Know what to do first with your money">
+  <meta property="og:description" content="Answer six questions, get a score from 0 to 100 and find out what to do first. Financial planning for households, now in testing.">
+  <meta property="og:url" content="https://sidneibarbieri.github.io/wealthpilot/en/">
+  <meta property="og:image" content="https://sidneibarbieri.github.io/wealthpilot/raio-x.en.jpg">
+  <link rel="icon" href="../icon.png">
   <link rel="stylesheet" href="../styles.css">
   <script src="../../assets/idioma.js" defer></script>
 </head>
 <body>
-<header>
-  <div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#086656"/><path d="M6 12l6 13 6-11 5 8 7-13" stroke="white" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>WealthPilot</div>
-  <nav><a href="#evidence">Research</a><a data-idioma="pt" hreflang="pt-BR" href="../">Português</a></nav>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><img src="../icon.png" alt="" width="40" height="40">WealthPilot</div>
+      <nav><a href="#videos">How it works</a><a href="#hoje">What works today</a><a data-idioma="pt" hreflang="pt-BR" href="../">Português</a></nav>
+    </div>
+    <div class="intro">
+      <div>
+        <h1>Know what to do first with your money</h1>
+        <p>Answer six questions. WealthPilot gives you a score from 0 to 100, explains why and points to your next step.</p>
+        <a class="go" href="#videos">See how it works</a>
+        <p class="stage">In testing, with made-up data. Not open to the public yet.</p>
+      </div>
+      <video controls playsinline preload="none" width="720" height="1280" poster="../raio-x.en.jpg" src="../raio-x.en.mp4" aria-label="Narrated video: A checkup in six questions"></video>
+    </div>
+  </div>
 </header>
 <main>
-  <section class="intro">
-    <div>
-      <small>Household financial planning</small>
-      <h1>What if your income drops next month?</h1>
-      <p>WealthPilot helps you see how much is left or missing, choose a next step and check the result at the end of the month.</p>
-      <a class="go" href="#guide">How it works ↓</a>
+  <section id="videos">
+    <div class="wrap">
+      <article class="film">
+        <div>
+          <h2>What if income drops?</h2>
+          <p>Compare a typical month with a low one and test a spending cut before deciding. The app shows the amounts and asks you to check them before any result.</p>
+          <details><summary>Read the video text</summary><p>With a variable income, you plan for good months and bad ones. You can start from a ready-made example, without typing. Before any result, the app shows the amounts and asks you to check them. In a typical month, nine hundred reais are left. In a low month, three hundred are missing. You can test a spending cut before deciding. Spending three hundred less a month, income covers costs even in the low month. That cut can become a target in your plan. The decision is always yours.</p></details>
+        </div>
+        <video controls playsinline preload="none" width="720" height="1280" poster="../renda-menor.en.jpg" src="../renda-menor.en.mp4" aria-label="Narrated video: What if income drops?"></video>
+      </article>
+      <article class="film flip">
+        <div>
+          <h2>Month by month, on track</h2>
+          <p>Note how the month ended. The app compares it with the previous one, tells you if you came up short and shows whether a goal fits the budget.</p>
+          <details><summary>Read the video text</summary><p>A plan only works if you come back and check it. At month end, note what was left, what you owe and what you have saved. If you came up short, the app tells you and helps you prepare an action. It also compares months. Here, debt went down, but so did savings. And a six thousand reais trip in ten months: does it fit the budget? In this example it does: five hundred and forty reais a month.</p></details>
+        </div>
+        <video controls playsinline preload="none" width="720" height="1280" poster="../mes-a-mes.en.jpg" src="../mes-a-mes.en.mp4" aria-label="Narrated video: Month by month, on track"></video>
+      </article>
     </div>
-    <fieldset>
-      <legend>Compare scenarios</legend>
-      <small>Sample budget · choose a month</small>
-      <input id="typical" name="month" type="radio" checked><label for="typical">Typical month</label>
-      <input id="lower" name="month" type="radio"><label for="lower">Lower income</label>
-      <div class="scenario normal">
-          <div class="row">Income <b>R$&nbsp;3,000</b></div>
-          <div class="track"><div style="width:100%"></div></div>
-          <div class="row">Expenses <b>R$&nbsp;2,100</b></div>
-          <div class="track costs"><div></div></div>
-          <div class="result">Surplus of R$&nbsp;900</div>
-          <p>How much of that surplus would you like to set aside for emergencies?</p>
+  </section>
+  <section id="hoje">
+    <div class="wrap">
+      <h2>What works today</h2>
+      <div class="status">
+        <div>
+          <h3>Ready to test</h3>
+          <ul>
+          <li><strong>Financial checkup</strong><span>A score, a next step and five explained indicators.</span></li>
+          <li><strong>Monthly plan</strong><span>Income, spending, upcoming bills and low months.</span></li>
+          <li><strong>Debts and reserve</strong><span>Payoff simulation and how much to save each month.</span></li>
+          <li><strong>Goals and future</strong><span>Goals with deadlines, retirement and Brazilian income tax with a PGBL pension.</span></li>
+          <li><strong>Actions and month end</strong><span>What to do, by when, and what changed from one month to the next.</span></li>
+          </ul>
         </div>
-      <div class="scenario low">
-          <div class="row">Income <b>R$&nbsp;1,800</b></div>
-          <div class="track"><div style="width:60%"></div></div>
-          <div class="row">Expenses <b>R$&nbsp;2,100</b></div>
-          <div class="track costs"><div></div></div>
-          <div class="result">Shortfall of R$&nbsp;300</div>
-          <p>Which bills are due before your next payment arrives?</p>
+        <div>
+          <h3>In preparation</h3>
+          <ul>
+          <li><strong>Approval of the rules</strong><span>The limits and score weights await final approval from the financial planner.</span></li>
+          <li><strong>Real bank connections</strong><span>Reading data through Open Finance was tested with a fictional bank.</span></li>
+          <li><strong>Conversation with artificial intelligence</strong><span>The module exists but is switched off.</span></li>
+          <li><strong>Contact with an adviser</strong><span>The app says when it is worth asking for help, but does not notify anyone yet.</span></li>
+          <li><strong>Customer accounts and subscription</strong><span>Invite-only access exists and has not been published.</span></li>
+          </ul>
         </div>
-    </fieldset>
+      </div>
+    </div>
   </section>
-  <section id="guide">
-    <h2>From budget to review</h2>
-    <div class="steps"><article><span>01</span><h3>When does zero matter?</h3><p>“I have no debt payments” records zero. Skipping the question leaves the amount unknown. If two answers conflict, the planner asks for a review before calculating the monthly balance.</p></article><article><span>02</span><h3>What if income falls?</h3><p>With expenses of R$2,100 and income of R$3,000, the household has R$900 left. If income falls to R$1,800, the shortfall is R$300. The next step is to check which bills fall due before the next payment arrives.</p></article><article><span>03</span><h3>How do I track a goal?</h3><p>The user sets a spending limit and schedules a review. At month end, the planner compares reported spending with the current target. Completing the review alone does not establish that the user saved money.</p></article></div>
-  </section>
-  <section style="max-width:48rem;margin:auto">
-    <h2 id="pilot">Can a family afford both premiums?</h2>
-    <video controls playsinline preload="metadata" aria-labelledby="pilot" style="width:100%;aspect-ratio:16/9;border-radius:1rem" src="../en.mp4#t=0.1"></video>
-    <p>In this example, the family would be R$ 50 short in a low-income month. Silent 30-second video.</p>
-    <details><summary>Read the example and pilot proposal</summary><p>A family spends R$ 2,100. Income of R$ 3,000 leaves R$ 900. When income falls to R$ 2,200, only R$ 100 remains. Adding R$ 80 for car insurance and R$ 70 for life insurance would leave a R$ 50 shortfall. The family can check coverage, compare options and wait. We propose a pilot with financial institutions to measure how many families understand the decision unaided, how many return within 30 days and the cost per family.</p></details>
-  </section>
-  <section id="evidence">
-    <small>Prototype · Web and command line</small>
-    <h2>What have we tested?</h2>
-    <p>WealthPilot is a personal financial planning prototype for the web and command line. On Macs with Apple silicon, people can try a sample budget without answering questions or linking a bank account.</p>
-    <p><strong>Research question.</strong> Does asking first about the amount most likely to change a decision help households with variable income avoid late payments? This hypothesis still requires a study with participants.</p>
-    <details>
-      <summary>How was the interview tested?</summary>
-      <p>The test combined three income levels, three languages and two statement orders. For each of three expense categories (essentials, debt payments and other spending), the input omitted the amount, reported zero, specified a positive amount or gave conflicting values.</p>
-      <p>Of 1,152 combinations, 144 had complete data. The monthly balance matched the expected calculation in all 144. In the remaining 1,008, the evidence was incomplete or inconsistent. The planner withheld the balance and identified every expense requiring clarification. These counts include repeated synthetic statements and do not measure outcomes for real households.</p>
-    </details>
-    <details>
-      <summary>How does the planner avoid counting card purchases twice?</summary>
-      <p>WealthPilot imported 97 synthetic transactions and two card statements from Pluggy Sandbox. The test reconciled seven of eight entries for November 2026.</p>
-      <p>Three purchases added up to the amount debited for the card bill. Without a matching payment record from the provider, the planner kept the debit open and blocked the use of the partial balance. The test recorded a separate manual figure.</p>
-      <p>In a local simulation, a single payment matching the card, date and amount allowed the review to finish. Each purchase counted once. Two possible matches or a payment on another card left the debit unresolved.</p>
-      <p>Another simulation presented the same transaction as both a purchase and a payment. The planner requested a fresh import. Identical copies count once.</p>
-    </details>
-    <details>
-      <summary>Does finishing a task mean understanding the result?</summary>
-      <p>Someone can find the monthly forecast and mistake it for money available today. The study protocol asks people to explain the result in their own words. An observer records whether the explanation was correct, incorrect or unassessed.</p>
-      <p>All four fictional records showed a completed task. Two of the three assessed explanations were correct. Only one record combined unassisted completion with a correct explanation. This test checks the arithmetic. A study with users is still pending.</p>
-    </details>
-    <details>
-      <summary>Why check whether a larger emergency fund lowers the score?</summary>
-      <p>A reversed rule can reward a shortfall in savings. In a test designed to expose this error, increasing the reserve from one to two months of expenses cut the score from 50 to 20 points. The planner flagged the decrease for review.</p>
-      <p>We paired 36 synthetic rules with three reserve targets. The checker detected decreases in 68 of 108 scenarios. Its findings agreed in every case with a comparison across 25 reserve levels per scenario. A separate calculation using exact fractions confirmed all 2,700 displayed scores.</p>
-      <p>We deliberately included reversed rules. The test cannot estimate error rates in real spreadsheets or validate the weights for use with clients.</p>
-    </details>
-    <details>
-      <summary>Did returning participants get another projection?</summary>
-      <p>In a simulation with five fictional participants, four reached the end of the seven-day observation period. Three of those four started another assessment and one obtained a new projection within the period. The fifth was still under observation.</p>
-      <p>The dashboard distinguishes manual entry, a prefilled example, use of both methods and incomplete source information. Each person counts once. Manual entry can include help.</p>
-    </details>
-    <details>
-      <summary>How does the pilot measure outcomes and costs?</summary>
-      <p>The dashboard compares each participant’s two latest monthly records if they cover consecutive months. It tracks increases, decreases and unchanged values for monthly surplus or shortfall, cash on hand, savings, debt and emergency reserves. Each comparison requires both values.</p>
-      <p>In a fictional test, two people received three assessments. One marked a plan action complete. The R$12 spent on AI and Open Finance amounted to R$4 per assessment, R$6 per person served and R$12 per person reporting a completed action.</p>
-      <p>An assessment counts when the planner can first calculate a monthly balance. The last average uses the current status of linked actions, even after the period ends. It is unavailable if no actions are complete.</p>
-      <p>Actual costs and the effects on household finances remain unmeasured. Thresholds, score weights and referral criteria await approval.</p>
-    </details>
+  <section class="tests">
+    <div class="wrap">
+      <h2>What has been tested</h2>
+      <p>Every test below uses made-up data. We have yet to observe people using the app.</p>
+      <details><summary>Does the app invent amounts when information is missing?</summary><p>We tested 1,152 fictional accounts in three languages. In the 144 with complete data, the monthly result matched the expected sum. In the other 1,008, the app left the result open and listed what needed clarifying.</p></details>
+      <details><summary>Are card purchases and the card bill counted twice?</summary><p>In a fictional bank, three purchases added up to the bill payment. Until the payment was confirmed, the app kept the amount pending. Once confirmed, each purchase counted once.</p></details>
+      <details><summary>Does it work on a phone?</summary><p>We ran sign-in, checkup, saving, download and data deletion in simulated Android and iPhone browsers. Tests on physical phones are still to come.</p></details>
+      <details><summary>Read the video text: A checkup in six questions</summary><p>Where do you start with your money? The WealthPilot checkup answers that in six questions. First, you say how you earn a living. If your income varies, the app averages your last six months. Then come spending, savings and debts. Last, your goals, your family and what you own. The score runs from zero to a hundred. This made-up example gets fifty-seven: attention. What matters more than the score is what to do first. Here, build the minimum reserve. One tap adds that step to your plan. And every indicator comes with a plain explanation.</p></details>
+      <p>WealthPilot helps you plan. It does not recommend investments or replace a professional. The videos use a synthetic voice.</p>
+    </div>
   </section>
 </main>
-<footer><a href="../../">← Sidnei Barbieri</a><a href="#">Back to top ↑</a></footer>
+<footer><div class="wrap"><a href="../../">← Sidnei Barbieri</a><a href="#">Back to top ↑</a></div></footer>
 </body>
 </html>
