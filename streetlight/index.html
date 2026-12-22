@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streetlight | Does security research study what attackers exploit?</title>
+  <meta name="description" content="Streetlight compares what 6,098 security papers study with two public records of exploitation, and lets you check your own research portfolio in the browser.">
+  <link rel="canonical" href="https://sidneibarbieri.github.io/streetlight/">
+  <link rel="alternate" hreflang="en" href="https://sidneibarbieri.github.io/streetlight/">
+  <link rel="alternate" hreflang="pt-BR" href="https://sidneibarbieri.github.io/streetlight/pt/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="../assets/idioma.js" defer></script>
+  <script src="assets/explorer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/favicon.svg" alt="">Streetlight</a>
+  <nav>
+    <a href="#use">What it is for</a>
+    <a href="#try">Try it</a>
+    <a href="#video">Video</a>
+    <a href="#how">How it works</a>
+    <a href="#results">Results</a>
+    <a href="#run">Run it</a>
+    <a href="pt/" hreflang="pt" lang="pt" data-idioma="pt">Português</a>
+  </nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>Does security research study what attackers exploit?</h1>
+  <p class="lede">Streetlight compares the systems that security papers study with the systems recorded as exploited. The answer can flip when you change the record, so check the record before you call a system neglected.</p>
+  <p class="actions"><a class="primary" href="#own">Check your own portfolio</a><a href="#video">Watch the demo (1:44)</a><a href="https://arxiv.org/abs/2612.22662">Read the preprint</a></p>
+  <div class="three" style="margin-top:44px">
+      <div class="is-research"><span class="number research">6.0%</span><p>of papers on eight kinds of system study network edge appliances, such as VPN gateways</p></div>
+      <div class="is-record"><span class="number record">17.2%</span><p>of the exploited vulnerabilities in the CISA KEV catalog affect them. Research seems to neglect the edge.</p></div>
+      <div class="is-record"><span class="number record">2.0%</span><p>of the zero-days recorded by Google Project Zero affect them. By this record, it does not.</p></div>
+  </div>
+</div></section>
+<section id="use"><div class="wrap">
+  <h2>What it is for</h2>
+  <div class="three">
+    <div><h3>Choosing a testbed</h3><p>See which systems a record says matter, and whether another record disagrees, before you invest in an environment.</p></div>
+    <div><h3>Planning a research agenda</h3><p>Compare a group, a venue or a funding portfolio with recorded exploitation, system by system.</p></div>
+    <div><h3>Checking a classification</h3><p>Measure how much a conclusion depends on who or what labeled the papers, using your own label files.</p></div>
+  </div>
+</div></section>
+<section id="try"><div class="wrap" id="explorer" data-source="assets/data.json">
+  <h2>Try it: change the record</h2>
+  <p>The papers stay the same. Switch the record and watch the edge row.</p>
+  <div class="controls">
+    <label>Exploitation record<select id="source"><option value="kev">CISA KEV</option><option value="project_zero">Project Zero</option></select></label>
+    <label>Paper labels<select id="labels"><option value="qwen">Qwen</option><option value="mistral">Mistral</option></select></label>
+    <label>Estimate<select id="estimate"><option value="raw">Model labels</option><option value="calibrated">Calibrated with an author’s reading</option></select></label>
+  </div>
+  <p id="lead" class="verdict" aria-live="polite"></p>
+  <div class="legend"><span id="paper-legend" class="research"></span><span id="record-legend" class="record"></span></div>
+  <div id="chart"></div>
+  <p class="quiet">Each row gives the record share minus the paper share, in percentage points (pp).</p>
+</div></section>
+<section id="own"><div class="wrap">
+  <h2>Check your own portfolio</h2>
+  <p>Enter how many papers, projects or testbeds you have for each kind of system. The numbers stay in your browser. The highlighted rows are the ones where the two records give opposite answers.</p>
+  <div id="portfolio" class="portfolio"></div>
+  <p id="portfolio-summary" class="verdict" style="min-height:0" aria-live="polite"></p>
+  <div id="portfolio-result" class="answers"></div>
+</div></section>
+<section id="video"><div class="wrap">
+  <h2>See it used, start to finish</h2>
+  <p>The video shows the offline explorer and the command-line checks of the research package. The narration is in English and uses a synthetic voice.</p>
+  <video controls preload="none" playsinline poster="assets/poster.jpg" aria-label="Streetlight demo: compare papers with two exploitation records, export and verify">
+        <source src="assets/streetlight.mp4" type="video/mp4">
+        <track kind="captions" src="assets/streetlight.vtt" srclang="en" label="English" default>
+        <track kind="subtitles" src="assets/streetlight.pt.vtt" srclang="pt-BR" label="Português">
+  </video>
+  <details><summary>Read the transcript</summary>
+    <p>Which systems do security papers study, and does that match what attackers exploit? Streetlight answers offline, in a browser. Nothing to install.</p>
+    <p>Start with network edge appliances, such as VPN gateways. Among eight kinds of system, they receive six percent of the papers, but hold seventeen percent of the entries in KEV, the catalog of known exploited vulnerabilities.</p>
+    <p>Now switch the record to Project Zero. The papers have not changed. But the reference falls to two percent, and the same gap points the other way.</p>
+    <p>Calibration adjusts the model's labels with one author's reading of 120 random papers. The edge share moves to about seven percent.</p>
+    <p>Every share opens into its counts and denominators, so you can check what was measured and what was estimated.</p>
+    <p>Export the table to use it elsewhere. Each row names the model, the estimate and the reference.</p>
+    <p>To verify the package, run quick.py. It checks every file and the numerical certificates in seconds, with no extra packages.</p>
+    <p>You can also bring your own labels. The review tool shows what you gain by reading the papers on which two models disagree.</p>
+    <p>Here, 18 conflicts reveal 14 of Mistral's 26 differences from the author. The full replay takes about a minute, with one command: make reproduce.</p>
+  </details>
+</div></section>
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Collect</strong>6,098 papers from four top security venues, 2019 to 2026.</li>
+    <li><strong>Classify</strong>Three language models and a title rule assign each paper’s main target. An author labeled 120 random papers without seeing the models’ answers.</li>
+    <li><strong>Compare</strong>Shares over eight kinds of system, against CISA KEV and Project Zero.</li>
+    <li><strong>Stress</strong>Change one choice at a time and count how many answers flip.</li>
+  </ol>
+</div></section>
+<section id="results"><div class="wrap">
+  <h2>What we found</h2>
+  <div class="three">
+      <div class="is-record"><span class="number record">54%</span><p>of comparisons change direction when the exploitation record changes.</p></div>
+      <div class="is-research"><span class="number research">6%</span><p>change direction when a different model or rule reads the papers.</p></div>
+      <div><span class="number ">4 of 7</span><p>readings still reverse the edge answer when papers outside the eight systems, 68% of the total, stay in the count.</p></div>
+  </div>
+  <h3 style="margin-top:36px">What the numbers do not show</h3>
+  <p class="quiet">The records list known exploitation, not attack frequency or loss. The reference labels come from one author, not from independent annotators. The comparisons share papers and records, so the percentages describe this study and are not a general rate.</p>
+</div></section>
+<section id="run"><div class="wrap">
+  <h2>Run it yourself</h2>
+  <p>The research package replays the statistics from saved counts, offline, without an account or a GPU.</p>
+  <ul>
+    <li><code>make check</code>: verifies files and numerical certificates in seconds, with Python 3.10 or newer</li>
+    <li><code>make reproduce</code>: recomputes the statistics in about a minute, with Python 3.12 or newer</li>
+    <li><code>compare.py</code>: compares two CSV files with the columns <code>id,label</code></li>
+  </ul>
+  <p>The package becomes public with the final version of the paper. The counts used on this page are available now: <a href="assets/data.json" download="streetlight-shares.json">download the JSON</a>.</p>
+  <h3>Cite</h3>
+  <pre>@misc{barbieri2026streetlight,
+  title  = {Under the Streetlight: Comparing Security Research Attention with Exploitation Records},
+  author = {Barbieri, Sidnei and Ferraz, \'Agney Lopes Roth},
+  year   = {2026},
+  eprint = {2612.22662},
+  archivePrefix = {arXiv}
+}</pre>
+</div></section>
+</main>
+<footer><div class="wrap">Sidnei Barbieri and Ágney Lopes Roth Ferraz · <a href="../">Author page</a></div></footer>
+</body>
+</html>

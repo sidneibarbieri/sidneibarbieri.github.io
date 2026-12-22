@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:12.000
+Que sistemas os artigos de segurança estudam, e isso corresponde ao que os atacantes exploram? O Streetlight responde offline, no navegador. Não há nada para instalar.
+
+00:00:12.000 --> 00:00:30.000
+Comece pelos equipamentos de borda de rede, como gateways de VPN. Entre oito tipos de sistema, eles recebem 6% dos artigos, mas têm 17% das entradas do KEV, o catálogo de vulnerabilidades exploradas conhecidas.
+
+00:00:30.000 --> 00:00:41.000
+Agora troque o registro pelo Project Zero. Os artigos não mudaram. Mas a referência cai para 2%, e a mesma diferença aponta para o outro lado.
+
+00:00:41.000 --> 00:00:53.000
+A calibração ajusta os rótulos do modelo com a leitura de 120 artigos sorteados, feita por um autor. A parcela da borda vai para cerca de 7%.
+
+00:00:53.000 --> 00:01:02.000
+Cada parcela mostra suas contagens e denominadores, para você conferir o que foi medido e o que foi estimado.
+
+00:01:02.000 --> 00:01:10.000
+Exporte a tabela para usá-la em outro lugar. Cada linha traz o modelo, a estimativa e a referência.
+
+00:01:10.000 --> 00:01:21.000
+Para verificar o pacote, execute quick.py. Ele confere todos os arquivos e os certificados numéricos em segundos, sem pacotes extras.
+
+00:01:21.000 --> 00:01:31.000
+Você também pode usar seus próprios rótulos. A ferramenta de revisão mostra o que se ganha ao ler os artigos em que dois modelos discordam.
+
+00:01:31.000 --> 00:01:44.000
+Aqui, 18 conflitos revelam 14 das 26 diferenças do Mistral em relação ao autor. A reprodução completa leva cerca de um minuto, com um comando: make reproduce.

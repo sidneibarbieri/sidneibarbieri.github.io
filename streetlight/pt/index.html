@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streetlight | A pesquisa em segurança estuda o que os atacantes exploram?</title>
+  <meta name="description" content="O Streetlight compara o que 6.098 artigos de segurança estudam com dois registros públicos de exploração e permite conferir o seu próprio portfólio no navegador.">
+  <link rel="canonical" href="https://sidneibarbieri.github.io/streetlight/pt/">
+  <link rel="alternate" hreflang="en" href="https://sidneibarbieri.github.io/streetlight/">
+  <link rel="alternate" hreflang="pt-BR" href="https://sidneibarbieri.github.io/streetlight/pt/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../../assets/idioma.js" defer></script>
+  <script src="../assets/explorer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Ir para o conteúdo</a>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="../assets/favicon.svg" alt="">Streetlight</a>
+  <nav>
+    <a href="#use">Para que serve</a>
+    <a href="#try">Experimente</a>
+    <a href="#video">Vídeo</a>
+    <a href="#how">Como funciona</a>
+    <a href="#results">Resultados</a>
+    <a href="#run">Como executar</a>
+    <a href="../" hreflang="en" lang="en" data-idioma="en">English</a>
+  </nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>A pesquisa em segurança estuda o que os atacantes exploram?</h1>
+  <p class="lede">O Streetlight compara os sistemas que os artigos de segurança estudam com os sistemas registrados como explorados. A resposta pode se inverter quando o registro muda. Por isso, confira o registro antes de dizer que um sistema foi negligenciado.</p>
+  <p class="actions"><a class="primary" href="#own">Conferir meu portfólio</a><a href="#video">Ver a demonstração (1min44)</a><a href="https://arxiv.org/abs/2612.22662">Ler o preprint</a></p>
+  <div class="three" style="margin-top:44px">
+      <div class="is-research"><span class="number research">6,0%</span><p>dos artigos sobre oito tipos de sistema estudam equipamentos de borda de rede, como gateways de VPN</p></div>
+      <div class="is-record"><span class="number record">17,2%</span><p>das vulnerabilidades exploradas no catálogo CISA KEV afetam esses equipamentos. A pesquisa parece negligenciar a borda.</p></div>
+      <div class="is-record"><span class="number record">2,0%</span><p>dos zero-days registrados pelo Google Project Zero os afetam. Por este registro, não parece.</p></div>
+  </div>
+</div></section>
+<section id="use"><div class="wrap">
+  <h2>Para que serve</h2>
+  <div class="three">
+    <div><h3>Escolher um testbed</h3><p>Veja quais sistemas um registro aponta como importantes, e se outro registro discorda, antes de investir em um ambiente.</p></div>
+    <div><h3>Planejar uma agenda de pesquisa</h3><p>Compare um grupo, uma conferência ou uma carteira de projetos com a exploração registrada, sistema por sistema.</p></div>
+    <div><h3>Conferir uma classificação</h3><p>Meça quanto uma conclusão depende de quem ou do que rotulou os artigos, com seus próprios arquivos de rótulos.</p></div>
+  </div>
+</div></section>
+<section id="try"><div class="wrap" id="explorer" data-source="../assets/data.json">
+  <h2>Experimente: troque o registro</h2>
+  <p>Os artigos são os mesmos. Troque o registro e observe a linha da borda de rede.</p>
+  <div class="controls">
+    <label>Registro de exploração<select id="source"><option value="kev">CISA KEV</option><option value="project_zero">Project Zero</option></select></label>
+    <label>Rótulos dos artigos<select id="labels"><option value="qwen">Qwen</option><option value="mistral">Mistral</option></select></label>
+    <label>Estimativa<select id="estimate"><option value="raw">Rótulos do modelo</option><option value="calibrated">Calibrada com a leitura de um autor</option></select></label>
+  </div>
+  <p id="lead" class="verdict" aria-live="polite"></p>
+  <div class="legend"><span id="paper-legend" class="research"></span><span id="record-legend" class="record"></span></div>
+  <div id="chart"></div>
+  <p class="quiet">Cada linha mostra a parcela do registro menos a parcela dos artigos, em pontos percentuais (pp).</p>
+</div></section>
+<section id="own"><div class="wrap">
+  <h2>Confira o seu portfólio</h2>
+  <p>Informe quantos artigos, projetos ou testbeds você tem para cada tipo de sistema. Os números ficam no seu navegador. As linhas em destaque são aquelas em que os dois registros dão respostas opostas.</p>
+  <div id="portfolio" class="portfolio"></div>
+  <p id="portfolio-summary" class="verdict" style="min-height:0" aria-live="polite"></p>
+  <div id="portfolio-result" class="answers"></div>
+</div></section>
+<section id="video"><div class="wrap">
+  <h2>Veja o uso do começo ao fim</h2>
+  <p>O vídeo mostra o explorador offline e as verificações do pacote de pesquisa na linha de comando. A narração é em inglês, com voz sintética e legendas em português.</p>
+  <video controls preload="none" playsinline poster="../assets/poster.jpg" aria-label="Demonstração do Streetlight: comparar artigos com dois registros de exploração, exportar e verificar">
+        <source src="../assets/streetlight.mp4" type="video/mp4">
+        <track kind="captions" src="../assets/streetlight.vtt" srclang="en" label="English">
+        <track kind="subtitles" src="../assets/streetlight.pt.vtt" srclang="pt-BR" label="Português" default>
+  </video>
+  <details><summary>Ler a transcrição</summary>
+    <p>Que sistemas os artigos de segurança estudam, e isso corresponde ao que os atacantes exploram? O Streetlight responde offline, no navegador. Não há nada para instalar.</p>
+    <p>Comece pelos equipamentos de borda de rede, como gateways de VPN. Entre oito tipos de sistema, eles recebem 6% dos artigos, mas têm 17% das entradas do KEV, o catálogo de vulnerabilidades exploradas conhecidas.</p>
+    <p>Agora troque o registro pelo Project Zero. Os artigos não mudaram. Mas a referência cai para 2%, e a mesma diferença aponta para o outro lado.</p>
+    <p>A calibração ajusta os rótulos do modelo com a leitura de 120 artigos sorteados, feita por um autor. A parcela da borda vai para cerca de 7%.</p>
+    <p>Cada parcela mostra suas contagens e denominadores, para você conferir o que foi medido e o que foi estimado.</p>
+    <p>Exporte a tabela para usá-la em outro lugar. Cada linha traz o modelo, a estimativa e a referência.</p>
+    <p>Para verificar o pacote, execute quick.py. Ele confere todos os arquivos e os certificados numéricos em segundos, sem pacotes extras.</p>
+    <p>Você também pode usar seus próprios rótulos. A ferramenta de revisão mostra o que se ganha ao ler os artigos em que dois modelos discordam.</p>
+    <p>Aqui, 18 conflitos revelam 14 das 26 diferenças do Mistral em relação ao autor. A reprodução completa leva cerca de um minuto, com um comando: make reproduce.</p>
+  </details>
+</div></section>
+<section id="how"><div class="wrap">
+  <h2>Como funciona</h2>
+  <ol class="steps">
+    <li><strong>Coletar</strong>6.098 artigos de quatro das principais conferências de segurança, de 2019 a 2026.</li>
+    <li><strong>Classificar</strong>Três modelos de linguagem e uma regra sobre títulos identificam o alvo principal de cada artigo. Um autor rotulou 120 artigos sorteados sem ver as respostas dos modelos.</li>
+    <li><strong>Comparar</strong>Parcelas em oito tipos de sistema, contra o CISA KEV e o Project Zero.</li>
+    <li><strong>Testar</strong>Trocar uma escolha por vez e contar quantas respostas se invertem.</li>
+  </ol>
+</div></section>
+<section id="results"><div class="wrap">
+  <h2>O que encontramos</h2>
+  <div class="three">
+      <div class="is-record"><span class="number record">54%</span><p>das comparações mudam de direção quando o registro de exploração muda.</p></div>
+      <div class="is-research"><span class="number research">6%</span><p>mudam de direção quando outro modelo ou regra lê os artigos.</p></div>
+      <div><span class="number ">4 de 7</span><p>leituras ainda invertem a resposta da borda quando os artigos fora dos oito sistemas, 68% do total, entram na conta.</p></div>
+  </div>
+  <h3 style="margin-top:36px">O que os números não mostram</h3>
+  <p class="quiet">Os registros listam exploração conhecida, e não frequência de ataques ou prejuízo. Os rótulos de referência são de um autor, e não de anotadores independentes. As comparações usam os mesmos artigos e registros. Por isso, os percentuais descrevem este estudo e não são uma taxa geral.</p>
+</div></section>
+<section id="run"><div class="wrap">
+  <h2>Execute você mesmo</h2>
+  <p>O pacote de pesquisa refaz as estatísticas a partir de contagens salvas, offline, sem conta e sem GPU.</p>
+  <ul>
+    <li><code>make check</code>: verifica arquivos e certificados numéricos em segundos, com Python 3.10 ou mais novo</li>
+    <li><code>make reproduce</code>: recalcula as estatísticas em cerca de um minuto, com Python 3.12 ou mais novo</li>
+    <li><code>compare.py</code>: compara dois arquivos CSV com as colunas <code>id,label</code></li>
+  </ul>
+  <p>O pacote será público com a versão final do artigo. As contagens usadas nesta página já estão disponíveis: <a href="../assets/data.json" download="streetlight-shares.json">baixar o JSON</a>.</p>
+  <h3>Como citar</h3>
+  <pre>@misc{barbieri2026streetlight,
+  title  = {Under the Streetlight: Comparing Security Research Attention with Exploitation Records},
+  author = {Barbieri, Sidnei and Ferraz, \'Agney Lopes Roth},
+  year   = {2026},
+  eprint = {2612.22662},
+  archivePrefix = {arXiv}
+}</pre>
+</div></section>
+</main>
+<footer><div class="wrap">Sidnei Barbieri e Ágney Lopes Roth Ferraz · <a href="../../pt/">Página do autor</a></div></footer>
+</body>
+</html>

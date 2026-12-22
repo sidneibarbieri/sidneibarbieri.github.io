@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:12.000
+Which systems do security papers study, and does that match what attackers exploit? Streetlight answers offline, in a browser. Nothing to install.
+
+00:00:12.000 --> 00:00:30.000
+Start with network edge appliances, such as VPN gateways. Among eight kinds of system, they receive six percent of the papers, but hold seventeen percent of the entries in KEV, the catalog of known exploited vulnerabilities.
+
+00:00:30.000 --> 00:00:41.000
+Now switch the record to Project Zero. The papers have not changed. But the reference falls to two percent, and the same gap points the other way.
+
+00:00:41.000 --> 00:00:53.000
+Calibration adjusts the model's labels with one author's reading of 120 random papers. The edge share moves to about seven percent.
+
+00:00:53.000 --> 00:01:02.000
+Every share opens into its counts and denominators, so you can check what was measured and what was estimated.
+
+00:01:02.000 --> 00:01:10.000
+Export the table to use it elsewhere. Each row names the model, the estimate and the reference.
+
+00:01:10.000 --> 00:01:21.000
+To verify the package, run quick.py. It checks every file and the numerical certificates in seconds, with no extra packages.
+
+00:01:21.000 --> 00:01:31.000
+You can also bring your own labels. The review tool shows what you gain by reading the papers on which two models disagree.
+
+00:01:31.000 --> 00:01:44.000
+Here, 18 conflicts reveal 14 of Mistral's 26 differences from the author. The full replay takes about a minute, with one command: make reproduce.
