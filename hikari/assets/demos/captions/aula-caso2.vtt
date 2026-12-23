@@ -1,139 +1,133 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.091
-Caso dois. A hipótese procura consultas regulares a um domínio usado por
+00:00:00.000 --> 00:00:05.414
+Caso dois. Um programa malicioso costuma pedir instruções de tempos em tempos,
 
-00:00:05.091 --> 00:00:10.606
-poucas estações. Uma contagem alta, por si só, não distingue um canal suspeito
+00:00:05.414 --> 00:00:10.828
+sempre ao mesmo domínio. Então procuramos consultas regulares a um domínio que
 
-00:00:10.606 --> 00:00:15.768
-de uma atualização legítima. Vamos combinar frequência, raridade e tempo.
+00:00:10.828 --> 00:00:16.173
+quase ninguém usa. Só a contagem alta engana, porque uma atualização legítima
 
-00:00:16.968 --> 00:00:22.021
-Nos eventos de resolução de nomes, conte consultas e estações distintas por
+00:00:16.173 --> 00:00:21.240
+também se repete. Vamos juntar três pistas: frequência, raridade e tempo.
 
-00:00:22.021 --> 00:00:27.208
-domínio. A atualização aparece oito mil seiscentas e quarenta vezes, em cento
+00:00:22.440 --> 00:00:27.552
+Conte as consultas e as estações de cada domínio. O campeão é o servidor de
 
-00:00:27.208 --> 00:00:32.328
-e vinte estações. Telemetria aurora cê dê ene ponto net aparece setecentas e
+00:00:27.552 --> 00:00:32.868
+atualização: oito mil seiscentas e quarenta consultas, vindas de cento e vinte
 
-00:00:32.328 --> 00:00:37.314
-dezenove vezes, mas em uma só estação. Nela, os intervalos entre consultas
+00:00:32.868 --> 00:00:37.979
+estações. Mais abaixo, um domínio aparece setecentas e dezenove vezes, e em
 
-00:00:37.314 --> 00:00:41.760
-ficam de duzentos e oitenta e cinco a trezentos e quinze segundos.
+00:00:37.979 --> 00:00:43.159
+uma única estação. O intervalo entre as consultas fica sempre perto de cinco
 
-00:00:42.960 --> 00:00:47.604
-Na estação WKS engenharia cento e dezessete, compare as execuções do
+00:00:43.159 --> 00:00:43.704
+minutos.
 
-00:00:47.604 --> 00:00:52.862
-atualizador. Uma está no perfil do usuário e tem o Word como processo pai. As
+00:00:44.904 --> 00:00:50.117
+Nessa estação, compare as execuções do atualizador do OneDrive. Uma delas está
 
-00:00:52.862 --> 00:00:58.121
-demais estão na pasta de programas e usam outro hash. O registro do Word traz
+00:00:50.117 --> 00:00:55.330
+no perfil do usuário, e quem a iniciou foi o Word. As outras ficam na pasta de
 
-00:00:58.121 --> 00:01:03.379
-um documento habilitado para macros, mas não mostra se a macro foi executada.
+00:00:55.330 --> 00:01:00.409
+programas e têm outro hash. O Word tinha aberto um documento habilitado para
 
-00:01:03.379 --> 00:01:07.272
-Estação e horário não atribuem cada consulta ao processo.
+00:01:00.409 --> 00:01:05.288
+macros. Se a macro foi executada, os eventos não mostram. Eles também não
 
-00:01:08.472 --> 00:01:13.751
-Para examinar o volume de saída, exclua destinos internos e some source ponto
+00:01:05.288 --> 00:01:07.560
+ligam cada consulta a um processo.
 
-00:01:13.751 --> 00:01:18.686
-bytes por destino. O maior fluxo isolado era backup interno. Somar bytes
+00:01:08.760 --> 00:01:13.826
+Quanto saiu da empresa? Deixe de fora os destinos internos e some os bytes
 
-00:01:18.686 --> 00:01:23.828
-recebidos apontaria o espelho de atualização. Já o endereço externo cento e
+00:01:13.826 --> 00:01:19.166
+enviados para cada destino. O maior fluxo isolado era o backup interno. E quem
 
-00:01:23.828 --> 00:01:29.175
-noventa e oito ponto cinquenta e um ponto cem ponto sessenta e um recebeu dois
+00:01:19.166 --> 00:01:24.027
+soma os bytes recebidos chega ao servidor de atualização. Já o endereço
 
-00:01:29.175 --> 00:01:34.317
-vírgula dois nove gigabytes, divididos em cento e oitenta fluxos de tamanho
+00:01:24.027 --> 00:01:28.819
+externo que você vê no slide recebeu dois vírgula dois nove gigabytes,
 
-00:01:34.317 --> 00:01:34.728
-comum.
+00:01:28.819 --> 00:01:32.448
+divididos em cento e oitenta fluxos de tamanho comum.
 
-00:01:35.928 --> 00:01:41.047
-Retome o primeiro pivô. Um domínio corporativo muito consultado por todas as
+00:01:33.648 --> 00:01:38.691
+Voltemos ao primeiro passo. Um domínio da própria empresa, consultado por
 
-00:01:41.047 --> 00:01:46.165
-estações pode ser rotina. O domínio raro aparece repetidamente numa estação,
+00:01:38.691 --> 00:01:43.802
+todas as estações, tem cara de rotina. Já o domínio raro se repete numa só
 
-00:01:46.165 --> 00:01:51.351
-inclusive de madrugada. Ordenar seus eventos por horário mostra os intervalos
+00:01:43.802 --> 00:01:48.914
+estação, até de madrugada. Ordene os eventos por horário, e a regularidade
 
-00:01:51.351 --> 00:01:56.402
-regulares. A resposta de nome traz um endereço, e no firewall esse endereço
+00:01:48.914 --> 00:01:53.956
+aparece. A resposta da consulta traz um endereço. No firewall, ele recebe
 
-00:01:56.402 --> 00:02:01.117
-recebe setecentas e dezenove conexões na porta oito mil quatrocentos e
+00:01:53.956 --> 00:01:59.137
+setecentas e dezenove conexões, todas dessa estação. A pergunta seguinte é:
 
-00:02:01.117 --> 00:02:06.303
-quarenta e três, todas da mesma estação. A próxima pergunta é quais processos
+00:01:59.137 --> 00:02:00.864
+que processos rodam nela?
 
-00:02:06.303 --> 00:02:08.256
-aparecem nessa mesma estação.
+00:02:02.064 --> 00:02:07.129
+O monitoramento de processos mostra um executável de nome conhecido, fora da
 
-00:02:09.456 --> 00:02:14.533
-O monitoramento de processos encontra um executável com nome conhecido fora da
+00:02:07.129 --> 00:02:12.262
+pasta esperada e iniciado por um programa incomum. O firewall mostra o volume
 
-00:02:14.533 --> 00:02:19.545
-pasta esperada e com processo pai incomum. O firewall mostra o volume enviado
+00:02:12.262 --> 00:02:17.260
+enviado para fora. Juntos, esses registros justificam investigar a estação.
 
-00:02:19.545 --> 00:02:24.362
-a um destino externo. Juntos, os registros justificam a investigação dessa
+00:02:17.260 --> 00:02:22.392
+Duas perguntas continuam abertas: o que foi enviado, e se foi esse executável
 
-00:02:24.362 --> 00:02:29.439
-estação. Eles não revelam o conteúdo enviado nem provam que o executável gerou
+00:02:22.392 --> 00:02:24.192
+que fez todas as consultas.
 
-00:02:29.439 --> 00:02:31.392
-todas as consultas ao domínio.
+00:02:25.392 --> 00:02:30.601
+Este caso rende duas regras. A primeira procura um domínio usado por no máximo
 
-00:02:32.592 --> 00:02:37.309
-Duas detecções candidatas saem deste caso. A primeira procura um domínio
+00:02:30.601 --> 00:02:35.743
+duas estações, em que uma delas repete a consulta em intervalos quase iguais.
 
-00:02:37.309 --> 00:02:42.420
-consultado por no máximo duas estações, em que uma delas repete a consulta com
+00:02:35.743 --> 00:02:40.886
+A segunda procura um executável conhecido fora da pasta em que deveria estar.
 
-00:02:42.420 --> 00:02:47.268
-intervalos quase iguais. A segunda procura um executável de nome conhecido
+00:02:40.886 --> 00:02:45.694
+Cuidado com uma exceção: o OneDrive instalado por usuário também fica no
 
-00:02:47.268 --> 00:02:52.051
-fora do caminho de instalação esperado. Ela tem uma exceção importante: o
+00:02:45.694 --> 00:02:49.968
+perfil. Meça essas rotinas na sua rede antes de ligar as regras.
 
-00:02:52.051 --> 00:02:57.162
-OneDrive instalado por usuário também fica dentro da pasta de dados do perfil.
+00:02:51.168 --> 00:02:57.027
+Agora, um exercício. Da uma às duas da manhã, a estação enviou um vírgula três
 
-00:02:57.162 --> 00:03:01.224
-Meça essas rotinas na sua rede antes de ativar qualquer regra.
+00:02:57.027 --> 00:03:02.585
+sete gigabytes. Das duas às três, mais zero vírgula nove três. Imagine uma
 
-00:03:02.424 --> 00:03:08.180
-Agora mude só a janela de medição. Das uma às duas da manhã, a estação enviou
+00:03:02.585 --> 00:03:08.068
+regra que dispara acima de dois gigabytes por hora cheia. Pause o vídeo e
 
-00:03:08.180 --> 00:03:14.012
-um vírgula três sete gigabytes. Das duas às três, mais zero vírgula nove três.
+00:03:08.068 --> 00:03:09.720
+responda: ela dispara?
 
-00:03:14.012 --> 00:03:19.693
-Suponha uma regra que alerta acima de dois gigabytes por hora cheia. Pause o
+00:03:10.920 --> 00:03:16.151
+Por hora cheia, a regra fica em silêncio. Somando as duas horas, o total passa
 
-00:03:19.693 --> 00:03:21.936
-vídeo e responda: ela dispara?
+00:03:16.151 --> 00:03:21.381
+de dois gigabytes, e ela dispara. Agora comece a janela à uma e meia: quarenta
 
-00:03:23.136 --> 00:03:28.269
-Por hora cheia, a regra fica silenciosa. Somando as duas horas, o envio passa
+00:03:21.381 --> 00:03:26.545
+e nove fluxos ficam de fora, e o total cai de novo abaixo do limite. O dado é
 
-00:03:28.269 --> 00:03:32.936
-de dois gigabytes e a regra dispara. Se a janela começar à uma e meia,
+00:03:26.545 --> 00:03:31.374
+o mesmo; o que mudou foi a janela. Para saber se a cópia era autorizada,
 
-00:03:32.936 --> 00:03:38.069
-quarenta e nove fluxos ficam de fora e o total volta a cair abaixo do limiar.
-
-00:03:38.069 --> 00:03:43.136
-Para saber se a cópia era autorizada, compare com a tarefa de cópia e com os
-
-00:03:43.136 --> 00:03:45.936
-registros do serviço que recebeu os dados.
+00:03:31.374 --> 00:03:36.336
+compare com a tarefa de cópia e com os registros de quem recebeu os dados.

@@ -1,97 +1,94 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.135
-Caso três. A hipótese procura uma conta que consulta muitos grupos diferentes
+00:00:00.000 --> 00:00:05.117
+Caso três. Antes de se espalhar, um invasor costuma mapear quem tem acesso a
 
-00:00:05.135 --> 00:00:10.136
-em poucos minutos, fora da rotina de inventário. No cenário, essa atividade
+00:00:05.117 --> 00:00:10.302
+quê. Nossa hipótese é uma conta que consulta muitos grupos em poucos minutos,
 
-00:00:10.136 --> 00:00:15.337
-antecede o movimento lateral e as renomeações. Queremos descobrir quanto tempo
+00:00:10.302 --> 00:00:15.487
+fora da rotina de inventário. Neste cenário, isso acontece antes do movimento
 
-00:00:15.337 --> 00:00:20.205
-separa o primeiro sinal do impacto observado, sem presumir que uma equipe
+00:00:15.487 --> 00:00:20.739
+lateral e das renomeações. Queremos medir quanto tempo separa o primeiro sinal
 
-00:00:20.205 --> 00:00:22.272
-conseguiria conter o incidente.
+00:00:20.739 --> 00:00:21.480
+do impacto.
 
-00:00:23.472 --> 00:00:28.520
-Filtre o evento quatro sete nove nove e conte grupos distintos por conta. O
+00:00:22.680 --> 00:00:27.561
+Filtre as consultas a grupos e conte quantos grupos diferentes cada conta
 
-00:00:28.520 --> 00:00:33.500
-inventário produz mil duzentos e noventa e seis eventos, mas repete apenas
+00:00:27.561 --> 00:00:32.509
+consultou. O inventário gera mil duzentos e noventa e seis eventos, sempre
 
-00:00:33.500 --> 00:00:38.682
-três grupos. A conta adm ponto backup produz sessenta e um eventos e consulta
+00:00:32.509 --> 00:00:37.725
+sobre os mesmos três grupos. Já a conta administrativa de backup gera sessenta
 
-00:00:38.682 --> 00:00:43.797
-quarenta e sete grupos em seis minutos. A amplitude, não o volume, destaca a
+00:00:37.725 --> 00:00:42.338
+e um eventos e passa por quarenta e sete grupos, em seis minutos. É a
 
-00:00:43.797 --> 00:00:48.845
-conta para investigação. Uma ressalva: no Windows, esse evento cobre apenas
+00:00:42.338 --> 00:00:47.219
+variedade que chama a atenção. Uma ressalva: no Windows real, esse evento
 
-00:00:48.845 --> 00:00:53.893
-grupos locais e não traz a origem. O cenário simplifica, e numa rede real a
+00:00:47.219 --> 00:00:52.368
+cobre só grupos locais e não traz a origem. Na sua rede, a fonte seria outra.
 
-00:00:53.893 --> 00:00:55.104
-fonte seria outra.
+00:00:53.568 --> 00:00:58.785
+A linha do tempo começa às dezesseis e quarenta, com a consulta aos grupos. Às
 
-00:00:56.304 --> 00:01:01.451
-A linha do tempo começa às dezesseis e quarenta com a enumeração. Às dezessete
+00:00:58.785 --> 00:01:03.934
+dezessete e cinco, a mesma conta chega ao primeiro servidor de arquivos. Ali,
 
-00:01:01.451 --> 00:01:06.465
-e cinco, a conta chega ao primeiro servidor de arquivos por logon de rede. O
+00:01:03.934 --> 00:01:08.750
+o monitoramento registra um serviço de execução remota e um comando para
 
-00:01:06.465 --> 00:01:11.282
-monitoramento registra o serviço PSEXESVC e a execução de um comando para
+00:01:08.750 --> 00:01:13.966
+excluir cópias de sombra. O resultado desse comando, os eventos não confirmam.
 
-00:01:11.282 --> 00:01:16.297
-excluir cópias de sombra. O registro não confirma o resultado desse comando.
+00:01:13.966 --> 00:01:18.648
+Em seguida, os arquivos começam a ser renomeados, nos dois servidores.
 
-00:01:16.297 --> 00:01:19.464
-Depois aparecem renomeações nos dois servidores.
+00:01:19.848 --> 00:01:24.777
+Vamos refazer o primeiro passo. Agrupe as consultas por conta e conte os
 
-00:01:20.664 --> 00:01:25.980
-Para refazer o primeiro passo, agrupe o evento quatro sete nove nove por conta
+00:01:24.777 --> 00:01:29.638
+grupos distintos. O inventário repete três. A conta de backup passa por
 
-00:01:25.980 --> 00:01:31.228
-e conte grupos distintos. A conta de inventário repete três grupos. Adm ponto
+00:01:29.638 --> 00:01:34.567
+quarenta e sete. O evento traz também o endereço de origem. Procure esse
 
-00:01:31.228 --> 00:01:36.340
-backup consulta quarenta e sete. O endereço de origem do evento é dez ponto
+00:01:34.567 --> 00:01:39.906
+endereço nos logons interativos, e você chega à estação administrativa de onde
 
-00:01:36.340 --> 00:01:41.248
-quarenta ponto zero ponto cento e quarenta. Nos logons interativos, esse
+00:01:39.906 --> 00:01:40.728
+tudo partiu.
 
-00:01:41.248 --> 00:01:44.928
-endereço leva à estação administrativa cento e quatro.
+00:01:41.928 --> 00:01:46.963
+Siga essa conta nos logons de rede, até o servidor de arquivos. Confira o
 
-00:01:46.128 --> 00:01:51.414
-Siga adm ponto backup nos logons de rede até o servidor de arquivos. Confira
+00:01:46.963 --> 00:01:52.135
+serviço remoto e o comando no monitoramento de processos. Depois, agrupe as
 
-00:01:51.414 --> 00:01:56.422
-serviço remoto e comando no monitoramento de processos. Depois agrupe as
+00:01:52.135 --> 00:01:57.515
+renomeações pela extensão do arquivo. Uma delas pertence à rotina de backup. A
 
-00:01:56.422 --> 00:02:01.708
-renomeações por extensão. A extensão bak pertence à rotina de backup; aurora
+00:01:57.515 --> 00:02:02.825
+outra aparece em três mil quatrocentos e vinte arquivos. Os eventos registram
 
-00:02:01.708 --> 00:02:06.855
-lock aparece em três mil quatrocentos e vinte arquivos. Os eventos mostram
+00:02:02.825 --> 00:02:07.032
+a troca de nome. Se o conteúdo foi cifrado, eles não mostram.
 
-00:02:06.855 --> 00:02:10.680
-renomeações, não demonstram que o conteúdo foi cifrado.
+00:02:08.232 --> 00:02:13.269
+A regra que sai deste caso procura uma conta que consulta muitos grupos, fora
 
-00:02:11.880 --> 00:02:16.709
-O esboço de detecção procura enumeração ampla fora do inventário. O segundo
+00:02:13.269 --> 00:02:18.045
+do inventário. O segundo sinal é o comando para excluir cópias de sombra.
 
-00:02:16.709 --> 00:02:21.731
-sinal é a execução de um comando para excluir cópias de sombra. Neste cenário,
+00:02:18.045 --> 00:02:22.886
+Aqui, a consulta aos grupos começou cerca de vinte e seis minutos antes da
 
-00:02:21.731 --> 00:02:26.109
-a enumeração começou cerca de vinte e seis minutos antes da primeira
+00:02:22.886 --> 00:02:27.924
+primeira renomeação. É uma janela para investigar. Se daria tempo de conter o
 
-00:02:26.109 --> 00:02:31.067
-renomeação. Isso abre uma oportunidade de investigação, mas não prova que uma
-
-00:02:31.067 --> 00:02:34.608
-equipe teria reconhecido e contido o incidente a tempo.
+00:02:27.924 --> 00:02:29.952
+ataque, depende de cada equipe.

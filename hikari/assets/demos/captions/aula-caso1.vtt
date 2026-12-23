@@ -1,85 +1,85 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.180
-Caso um. Procuramos uma origem que tentou muitas contas diferentes na VPN e
+00:00:00.000 --> 00:00:05.314
+Caso um. Alguém tentou entrar na VPN com muitas contas diferentes, e uma delas
 
-00:00:05.180 --> 00:00:10.222
-depois estabeleceu uma sessão. O objetivo é ligar essa sessão à atividade
+00:00:05.314 --> 00:00:10.629
+funcionou? É essa a nossa hipótese. Se ela estiver certa, a sessão aberta deve
 
-00:00:10.222 --> 00:00:15.541
-posterior no servidor. Primeiro precisamos medir contas distintas por origem,
+00:00:10.629 --> 00:00:15.807
+nos levar ao que aconteceu depois, já dentro do servidor. O primeiro passo é
 
-00:00:15.541 --> 00:00:17.544
-não apenas o total de falhas.
+00:00:15.807 --> 00:00:18.600
+contar quantas contas cada origem tentou.
 
-00:00:18.744 --> 00:00:23.908
-A origem dez ponto vinte ponto cinco ponto quatorze tem mil quatrocentas e
+00:00:19.800 --> 00:00:24.873
+Olhe os dois primeiros endereços do slide. O interno tem mil quatrocentas e
 
-00:00:23.908 --> 00:00:28.933
-quarenta falhas, todas na mesma conta, monitor ponto vpn. A causa dessas
+00:00:24.873 --> 00:00:29.810
+quarenta falhas, todas na mesma conta. Os eventos não dizem por quê. Já o
 
-00:00:28.933 --> 00:00:34.376
-falhas não consta dos eventos. A origem duzentos e três ponto zero ponto cento
+00:00:29.810 --> 00:00:34.680
+endereço externo, logo abaixo, tentou sessenta e duas contas e conseguiu
 
-00:00:34.376 --> 00:00:39.401
-e treze ponto setenta e sete tentou sessenta e duas contas e também teve
+00:00:34.680 --> 00:00:37.656
+entrar. É ele que responde à nossa hipótese.
 
-00:00:39.401 --> 00:00:42.192
-sucesso. É esta que responde à hipótese.
+00:00:38.856 --> 00:00:43.909
+Agora, a linha do tempo. Primeiro vêm as falhas. Às cinco e dezessete, a
 
-00:00:43.392 --> 00:00:48.596
-A linha do tempo começa com as falhas. Às cinco e dezessete, a conta c ponto
+00:00:43.909 --> 00:00:48.821
+sessão é aberta, e a VPN entrega a ela um endereço interno. Esse mesmo
 
-00:00:48.596 --> 00:00:53.458
-moura estabelece a VPN e recebe o endereço interno dez ponto oito ponto
+00:00:48.821 --> 00:00:54.225
+endereço aparece, minutos depois, num logon remoto no servidor financeiro. E,
 
-00:00:53.458 --> 00:00:58.388
-duzentos ponto vinte e três. Esse endereço reaparece num logon remoto ao
+00:00:54.225 --> 00:00:58.997
+quatorze minutos após o acesso, uma conta nova já faz parte do grupo
 
-00:00:58.388 --> 00:01:03.319
-servidor financeiro. Quatorze minutos depois do acesso, uma conta nova é
+00:00:58.997 --> 00:01:00.120
+Administradores.
 
-00:01:03.319 --> 00:01:05.784
-adicionada ao grupo Administradores.
+00:01:01.320 --> 00:01:06.256
+Vamos repetir a decisão. Filtre as falhas da VPN e agrupe por endereço de
 
-00:01:06.984 --> 00:01:12.260
-Para repetir a decisão, filtre falhas da VPN, agrupe por endereço de origem e
+00:01:06.256 --> 00:01:11.259
+origem. Coloque duas colunas lado a lado: o número de falhas e o número de
 
-00:01:12.260 --> 00:01:17.331
-coloque lado a lado o número de falhas e o de contas distintas. O primeiro
+00:01:11.259 --> 00:01:16.128
+contas distintas. O primeiro endereço lidera em volume. O segundo tentou
 
-00:01:17.331 --> 00:01:22.471
-endereço lidera só em volume. O segundo tentou sessenta e duas contas e tem
+00:01:16.128 --> 00:01:21.402
+sessenta e duas contas e conseguiu entrar. Trocar a contagem muda a origem que
 
-00:01:22.471 --> 00:01:27.336
-uma sessão bem-sucedida. A contagem adequada muda a origem investigada.
+00:01:21.402 --> 00:01:22.416
+você investiga.
 
-00:01:28.536 --> 00:01:33.966
-Filtre o sucesso da origem externa e anote o campo cliente ponto nat ponto ip.
+00:01:23.616 --> 00:01:28.719
+Próximo passo: filtre o sucesso da origem externa. O evento traz o endereço
 
-00:01:33.966 --> 00:01:39.397
-Busque o valor dez ponto oito ponto duzentos ponto vinte e três nos eventos de
+00:01:28.719 --> 00:01:33.889
+interno que a VPN atribuiu. Ele está no primeiro passo do slide. Busque esse
 
-00:01:39.397 --> 00:01:44.479
-autenticação. O logon remoto chega ao servidor financeiro. Nesse host, os
+00:01:33.889 --> 00:01:39.060
+endereço nos eventos de autenticação. Você chega ao logon remoto no servidor
 
-00:01:44.479 --> 00:01:49.631
-eventos quatro sete dois zero e quatro sete três dois registram criação de
+00:01:39.060 --> 00:01:44.367
+financeiro. E, nesse servidor, encontra dois eventos: a criação de uma conta e
 
-00:01:49.631 --> 00:01:52.416
-conta e adição ao grupo Administradores.
+00:01:44.367 --> 00:01:47.088
+a entrada dela no grupo Administradores.
 
-00:01:53.616 --> 00:01:58.306
-O resultado da caçada pode virar uma detecção candidata: muitas contas
+00:01:48.288 --> 00:01:53.306
+O que descobrimos pode virar uma regra de detecção. O sinal é este: muitas
 
-00:01:58.306 --> 00:02:03.399
-distintas falham numa origem e depois há sucesso na mesma origem. Um segundo
+00:01:53.306 --> 00:01:58.120
+contas falham a partir da mesma origem, e depois uma delas funciona. Um
 
-00:02:03.399 --> 00:02:08.223
-sinal é a criação de conta seguida de privilégio administrativo. O slide
+00:01:58.120 --> 00:02:03.342
+segundo sinal é uma conta recém-criada que ganha privilégio de administrador.
 
-00:02:08.223 --> 00:02:13.115
-mostra pseudocódigo, não uma regra pronta. O limiar e os falsos positivos
+00:02:03.342 --> 00:02:08.495
+O que está na tela é um esboço. O limiar e os falsos positivos, você mede na
 
-00:02:13.115 --> 00:02:16.800
-precisam ser medidos na rede em que a regra será usada.
+00:02:08.495 --> 00:02:09.648
+sua própria rede.
