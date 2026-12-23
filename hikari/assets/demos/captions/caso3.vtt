@@ -1,13 +1,28 @@
 WEBVTT
 
-00:00:02.450 --> 00:00:11.258
-O terceiro caso parte das renomeações e volta no tempo. Procuramos uma atividade anterior que pudesse orientar uma detecção mais cedo.
+00:00:02.600 --> 00:00:07.674
+O terceiro caso parte dos arquivos renomeados e volta no tempo, em busca de
 
-00:00:12.108 --> 00:00:20.220
-Contar grupos distintos, em vez de eventos, separa a conta que enumerou quarenta e sete grupos da rotina repetitiva de inventário.
+00:00:07.674 --> 00:00:11.936
+uma atividade anterior que permita detectar o ataque mais cedo.
 
-00:00:21.070 --> 00:00:28.174
-O endereço da estação e os logons de rede conectam a enumeração ao movimento lateral para os servidores de arquivos.
+00:00:13.036 --> 00:00:18.135
+Esta conta consultou quarenta e sete grupos em seis minutos. A rotina de
 
-00:00:29.024 --> 00:00:38.696
-Serviço remoto, comando para excluir cópias de sombra e renomeações mostram a sequência. Nem a exclusão nem a cifra foram confirmadas.
+00:00:18.135 --> 00:00:23.092
+inventário gera mais eventos, mas repete sempre os mesmos três grupos.
+
+00:00:24.192 --> 00:00:29.378
+Da mesma estação partem os logons de rede nos dois servidores de arquivos. O
+
+00:00:29.378 --> 00:00:33.336
+endereço de origem liga a enumeração ao movimento lateral.
+
+00:00:34.436 --> 00:00:39.635
+Um único processo renomeia três mil quatrocentos e vinte arquivos nos dois
+
+00:00:39.635 --> 00:00:45.044
+servidores. Os eventos registram a troca de nome. O conteúdo dos arquivos não
+
+00:00:45.044 --> 00:00:46.028
+aparece neles.

@@ -1,13 +1,25 @@
 WEBVTT
 
-00:00:02.450 --> 00:00:12.050
-O segundo caso começa com um domínio consultado regularmente por poucas máquinas. Frequência sem raridade apontaria para a atualização legítima.
+00:00:02.600 --> 00:00:07.559
+O segundo caso procura um domínio consultado com regularidade por poucas
 
-00:00:12.900 --> 00:00:20.076
-O domínio suspeito aparece a cada cinco minutos, inclusive de madrugada, e é consultado por uma única estação.
+00:00:07.559 --> 00:00:12.104
+máquinas. Só a frequência apontaria para uma atualização legítima.
 
-00:00:20.926 --> 00:00:30.286
-Na estação, o nome imita o atualizador do OneDrive. O caminho no perfil do usuário e o processo pai Word contradizem essa aparência.
+00:00:13.204 --> 00:00:18.619
+Este domínio é consultado a cada cinco minutos, inclusive de madrugada, e
 
-00:00:31.136 --> 00:00:40.640
-A soma de bytes enviados aponta tráfego para um destino externo. O conteúdo não aparece. O maior fluxo isolado era um backup interno.
+00:00:18.619 --> 00:00:20.548
+sempre pela mesma estação.
+
+00:00:21.648 --> 00:00:26.969
+Na estação, o atualizador do OneDrive aparece quatro vezes. Em uma delas, o
+
+00:00:26.969 --> 00:00:31.368
+arquivo está no perfil do usuário e quem o iniciou foi o Word.
+
+00:00:32.468 --> 00:00:38.146
+A mesma estação abre cento e oitenta conexões para um único destino externo. A
+
+00:00:38.146 --> 00:00:43.532
+soma dos bytes enviados mede o volume. O conteúdo não aparece nos eventos.

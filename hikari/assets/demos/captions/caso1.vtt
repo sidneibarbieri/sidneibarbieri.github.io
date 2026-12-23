@@ -1,16 +1,31 @@
 WEBVTT
 
-00:00:02.450 --> 00:00:11.642
-O primeiro caso pergunta qual origem externa conseguiu acesso à VPN. A resposta exige distinguir volume de falhas de amplitude do ataque.
+00:00:02.600 --> 00:00:07.412
+O primeiro caso pergunta qual origem externa conseguiu acesso à VPN. A
 
-00:00:12.492 --> 00:00:20.532
-Contar apenas as falhas coloca uma sonda interna no topo. Ela falha muitas vezes, mas sempre contra a mesma conta.
+00:00:07.412 --> 00:00:12.224
+resposta exige distinguir quem mais falhou de quem mais contas tentou.
 
-00:00:21.382 --> 00:00:29.590
-Ao contar contas distintas por origem, surge um endereço externo que tentou sessenta e duas contas e obteve uma sessão bem-sucedida.
+00:00:13.324 --> 00:00:18.412
+Pela contagem de falhas, o primeiro lugar é de um endereço interno. São mil
 
-00:00:30.440 --> 00:00:38.744
-O endereço interno atribuído à sessão leva ao logon remoto no servidor financeiro. O pivô preserva a cadeia de evidências.
+00:00:18.412 --> 00:00:21.940
+quatrocentas e quarenta, todas contra a mesma conta.
 
-00:00:39.594 --> 00:00:47.874
-No servidor alcançado, a criação de uma conta e sua inclusão no grupo Administradores encerram o caso com uma consequência verificável.
+00:00:23.040 --> 00:00:28.604
+O segundo endereço é externo. Ele tentou sessenta e duas contas e conseguiu
+
+00:00:28.604 --> 00:00:30.384
+abrir uma sessão na VPN.
+
+00:00:31.484 --> 00:00:36.914
+A VPN deu a essa sessão um endereço interno. A busca por ele leva ao logon
+
+00:00:36.914 --> 00:00:39.116
+remoto no servidor financeiro.
+
+00:00:40.216 --> 00:00:45.946
+No servidor, uma conta nova é criada e entra no grupo local Administradores.
+
+00:00:45.946 --> 00:00:48.736
+Os dois eventos trazem a mesma conta.
