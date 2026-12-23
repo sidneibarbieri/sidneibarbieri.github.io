@@ -17,6 +17,7 @@
   <link rel="icon" href="../icon.png">
   <link rel="stylesheet" href="../styles.css">
   <script src="../../assets/idioma.js" defer></script>
+  <script src="../play.js" defer></script>
 </head>
 <body>
 <header class="hero">
@@ -32,29 +33,40 @@
         <a class="go" href="#videos">See how it works</a>
         <p class="stage">In testing, with made-up data. Not open to the public yet.</p>
       </div>
-      <video controls playsinline preload="none" width="720" height="1280" poster="../raio-x.en.jpg" src="../raio-x.en.mp4" aria-label="Narrated video: A checkup in six questions"></video>
+      <figure class="result">
+        <figcaption>Example with made-up data</figcaption>
+        <p class="score">57 out of 100</p>
+        <div class="ruler" role="img" aria-label="A score of 57 on a scale from 0 to 100, in the Attention band"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+        <p class="band">Attention</p>
+        <div class="step"><p>Do this first</p><p class="todo">Build the minimum reserve</p><p>Without it, any surprise can turn into debt.</p></div>
+      </figure>
     </div>
   </div>
 </header>
 <main>
   <section id="videos">
     <div class="wrap">
-      <article class="film">
-        <div>
-          <h2>What if income drops?</h2>
+      <h2>See the app at work</h2>
+      <div class="films">
+        <article class="film">
+          <div class="screen"><video controls playsinline preload="none" width="720" height="1280" poster="../raio-x.en.jpg" src="../raio-x.en.mp4" aria-label="Narrated video: A checkup in six questions"></video><button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Watch<span class="sr">: A checkup in six questions</span>, 48 seconds</span></button></div>
+          <h3>A checkup in six questions</h3>
+          <p>You answer about income, spending, debts and goals. At the end, you know where to start.</p>
+          <details><summary>Read the video text</summary><p>Where do you start with your money? The WealthPilot checkup answers that in six questions. First, you say how you earn a living. If your income varies, the app averages your last six months. Then come spending, savings and debts. Last, your goals, your family and what you own. The score runs from zero to a hundred. This made-up example gets fifty-seven: attention. What matters more than the score is what to do first. Here, build the minimum reserve. One tap adds that step to your plan. And every indicator comes with a plain explanation.</p></details>
+        </article>
+        <article class="film">
+          <div class="screen"><video controls playsinline preload="none" width="720" height="1280" poster="../renda-menor.en.jpg" src="../renda-menor.en.mp4" aria-label="Narrated video: What if income drops?"></video><button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Watch<span class="sr">: What if income drops?</span>, 34 seconds</span></button></div>
+          <h3>What if income drops?</h3>
           <p>Compare a typical month with a low one and test a spending cut before deciding. The app shows the amounts and asks you to check them before any result.</p>
           <details><summary>Read the video text</summary><p>With a variable income, you plan for good months and bad ones. You can start from a ready-made example, without typing. Before any result, the app shows the amounts and asks you to check them. In a typical month, nine hundred reais are left. In a low month, three hundred are missing. You can test a spending cut before deciding. Spending three hundred less a month, income covers costs even in the low month. That cut can become a target in your plan. The decision is always yours.</p></details>
-        </div>
-        <video controls playsinline preload="none" width="720" height="1280" poster="../renda-menor.en.jpg" src="../renda-menor.en.mp4" aria-label="Narrated video: What if income drops?"></video>
-      </article>
-      <article class="film flip">
-        <div>
-          <h2>Month by month, on track</h2>
+        </article>
+        <article class="film">
+          <div class="screen"><video controls playsinline preload="none" width="720" height="1280" poster="../mes-a-mes.en.jpg" src="../mes-a-mes.en.mp4" aria-label="Narrated video: Month by month, on track"></video><button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Watch<span class="sr">: Month by month, on track</span>, 29 seconds</span></button></div>
+          <h3>Month by month, on track</h3>
           <p>Note how the month ended. The app compares it with the previous one, tells you if you came up short and shows whether a goal fits the budget.</p>
           <details><summary>Read the video text</summary><p>A plan only works if you come back and check it. At month end, note what was left, what you owe and what you have saved. If you came up short, the app tells you and helps you prepare an action. It also compares months. Here, debt went down, but so did savings. And a six thousand reais trip in ten months: does it fit the budget? In this example it does: five hundred and forty reais a month.</p></details>
-        </div>
-        <video controls playsinline preload="none" width="720" height="1280" poster="../mes-a-mes.en.jpg" src="../mes-a-mes.en.mp4" aria-label="Narrated video: Month by month, on track"></video>
-      </article>
+        </article>
+      </div>
     </div>
   </section>
   <section id="hoje">
@@ -75,7 +87,7 @@
           <h3>In preparation</h3>
           <ul>
           <li><strong>Approval of the rules</strong><span>The limits and score weights await final approval from the financial planner.</span></li>
-          <li><strong>Real bank connections</strong><span>Reading data through Open Finance was tested with a fictional bank.</span></li>
+          <li><strong>Real bank connections</strong><span>An internal test has read and added up real accounts from two banks. It is not open to customers yet.</span></li>
           <li><strong>Conversation with artificial intelligence</strong><span>The module exists but is switched off.</span></li>
           <li><strong>Contact with an adviser</strong><span>The app drafts the message and you send it. Nobody is notified automatically yet.</span></li>
           <li><strong>Customer accounts and subscription</strong><span>Invite-only access exists and has not been published.</span></li>
@@ -91,7 +103,6 @@
       <details><summary>Does the app invent amounts when information is missing?</summary><p>We tested 1,152 fictional accounts in three languages. In the 144 with complete data, the monthly result matched the expected sum. In the other 1,008, the app left the result open and listed what needed clarifying.</p></details>
       <details><summary>Are card purchases and the card bill counted twice?</summary><p>In a fictional bank, three purchases added up to the bill payment. Until the payment was confirmed, the app kept the amount pending. Once confirmed, each purchase counted once.</p></details>
       <details><summary>Does it work on a phone?</summary><p>We ran sign-in, checkup, saving, download and data deletion in simulated Android and iPhone browsers. Tests on physical phones are still to come.</p></details>
-      <details><summary>Read the video text: A checkup in six questions</summary><p>Where do you start with your money? The WealthPilot checkup answers that in six questions. First, you say how you earn a living. If your income varies, the app averages your last six months. Then come spending, savings and debts. Last, your goals, your family and what you own. The score runs from zero to a hundred. This made-up example gets fifty-seven: attention. What matters more than the score is what to do first. Here, build the minimum reserve. One tap adds that step to your plan. And every indicator comes with a plain explanation.</p></details>
       <p>WealthPilot helps you plan. It does not recommend investments or replace a professional. The videos use a synthetic voice.</p>
     </div>
   </section>

@@ -17,6 +17,7 @@
   <link rel="icon" href="./icon.png">
   <link rel="stylesheet" href="./styles.css">
   <script src="../assets/idioma.js" defer></script>
+  <script src="./play.js" defer></script>
 </head>
 <body>
 <header class="hero">
@@ -32,29 +33,40 @@
         <a class="go" href="#videos">Ver como funciona</a>
         <p class="stage">Em fase de testes, com dados fictícios. Ainda não está aberto ao público.</p>
       </div>
-      <video controls playsinline preload="none" width="720" height="1280" poster="./raio-x.pt.jpg" src="./raio-x.pt.mp4" aria-label="Vídeo narrado: Raio-X em seis perguntas"></video>
+      <figure class="result">
+        <figcaption>Exemplo com dados fictícios</figcaption>
+        <p class="score">57 de 100</p>
+        <div class="ruler" role="img" aria-label="Nota 57 em uma régua de 0 a 100, na faixa Atenção"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+        <p class="band">Atenção</p>
+        <div class="step"><p>Faça primeiro</p><p class="todo">Juntar a reserva mínima</p><p>Sem ela, qualquer imprevisto pode virar dívida.</p></div>
+      </figure>
     </div>
   </div>
 </header>
 <main>
   <section id="videos">
     <div class="wrap">
-      <article class="film">
-        <div>
-          <h2>E se a renda cair?</h2>
+      <h2>Veja o app funcionando</h2>
+      <div class="films">
+        <article class="film">
+          <div class="screen"><video controls playsinline preload="none" width="720" height="1280" poster="./raio-x.pt.jpg" src="./raio-x.pt.mp4" aria-label="Vídeo narrado: Raio-X em seis perguntas"></video><button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Assistir<span class="sr">: Raio-X em seis perguntas</span>, 50 segundos</span></button></div>
+          <h3>Raio-X em seis perguntas</h3>
+          <p>Você responde sobre renda, gastos, dívidas e objetivos. No fim, sabe por onde começar.</p>
+          <details><summary>Ler o texto do vídeo</summary><p>Por onde começar a arrumar as finanças? O raio-X do WealthPilot responde em seis perguntas. Primeiro, você conta como ganha a vida. Se a renda varia, o app calcula a média dos últimos seis meses. Depois vêm os gastos, o dinheiro guardado e as dívidas. Por fim, seus objetivos, sua família e seus bens. A nota vai de zero a cem. Neste exemplo fictício, cinquenta e sete: atenção. Mais importante que a nota é o que fazer primeiro. Aqui, juntar a reserva mínima. Um toque leva esse passo para o seu plano. E cada indicador vem com uma explicação em linguagem simples.</p></details>
+        </article>
+        <article class="film">
+          <div class="screen"><video controls playsinline preload="none" width="720" height="1280" poster="./renda-menor.pt.jpg" src="./renda-menor.pt.mp4" aria-label="Vídeo narrado: E se a renda cair?"></video><button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Assistir<span class="sr">: E se a renda cair?</span>, 37 segundos</span></button></div>
+          <h3>E se a renda cair?</h3>
           <p>Compare o mês típico com o mês de baixa e teste um corte nos gastos antes de decidir. O app mostra os valores e pede que você confira antes de calcular.</p>
           <details><summary>Ler o texto do vídeo</summary><p>Quem tem renda variável precisa planejar o mês bom e o mês ruim. Você pode começar com um exemplo pronto, sem digitar nada. Antes de calcular, o app mostra os valores e pede que você confira. No mês típico, sobram novecentos reais. No mês de baixa, faltam trezentos. Dá para testar um corte nos gastos antes de decidir. Com trezentos reais a menos por mês, a renda cobre os gastos até no mês ruim. O corte pode virar uma meta do seu plano. A decisão é sempre sua.</p></details>
-        </div>
-        <video controls playsinline preload="none" width="720" height="1280" poster="./renda-menor.pt.jpg" src="./renda-menor.pt.mp4" aria-label="Vídeo narrado: E se a renda cair?"></video>
-      </article>
-      <article class="film flip">
-        <div>
-          <h2>Mês a mês, sem se perder</h2>
+        </article>
+        <article class="film">
+          <div class="screen"><video controls playsinline preload="none" width="720" height="1280" poster="./mes-a-mes.pt.jpg" src="./mes-a-mes.pt.mp4" aria-label="Vídeo narrado: Mês a mês, sem se perder"></video><button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Assistir<span class="sr">: Mês a mês, sem se perder</span>, 30 segundos</span></button></div>
+          <h3>Mês a mês, sem se perder</h3>
           <p>Anote como o mês terminou. O app compara com o anterior, avisa se faltou dinheiro e mostra se uma meta cabe no orçamento.</p>
           <details><summary>Ler o texto do vídeo</summary><p>Um plano só funciona se você voltar para conferir. No fim do mês, anote o que sobrou, quanto deve e quanto tem guardado. Se faltou dinheiro, o app avisa e ajuda a preparar uma ação. Ele também compara os meses. Aqui, a dívida caiu, mas a reserva também. E uma viagem de seis mil reais, em dez meses, cabe no orçamento? Neste exemplo, cabe: são quinhentos e quarenta reais por mês.</p></details>
-        </div>
-        <video controls playsinline preload="none" width="720" height="1280" poster="./mes-a-mes.pt.jpg" src="./mes-a-mes.pt.mp4" aria-label="Vídeo narrado: Mês a mês, sem se perder"></video>
-      </article>
+        </article>
+      </div>
     </div>
   </section>
   <section id="hoje">
@@ -75,7 +87,7 @@
           <h3>Em preparação</h3>
           <ul>
           <li><strong>Aprovação das regras</strong><span>Os limites e os pesos da nota aguardam a aprovação final do planejador financeiro.</span></li>
-          <li><strong>Conexão com bancos reais</strong><span>A leitura pelo Open Finance foi testada com um banco fictício.</span></li>
+          <li><strong>Conexão com bancos reais</strong><span>Um teste interno já leu e somou contas reais de dois bancos. Ainda não está aberta a clientes.</span></li>
           <li><strong>Conversa com inteligência artificial</strong><span>O módulo existe, mas está desligado.</span></li>
           <li><strong>Contato com um consultor</strong><span>O app prepara a mensagem e você envia. Ainda não há aviso automático.</span></li>
           <li><strong>Contas para clientes e assinatura</strong><span>O acesso por convite existe e ainda não foi publicado.</span></li>
@@ -91,7 +103,6 @@
       <details><summary>O cálculo inventa valores quando falta informação?</summary><p>Testamos 1.152 relatos fictícios, em três idiomas. Nos 144 com dados completos, o resultado do mês bateu com a conta esperada. Nos outros 1.008, o app deixou o resultado em aberto e apontou o que faltava esclarecer.</p></details>
       <details><summary>A compra e a fatura do cartão são contadas duas vezes?</summary><p>Em um banco fictício, três compras somavam o valor pago na fatura. Enquanto o pagamento não foi confirmado, o app deixou o valor pendente. Com a confirmação, cada compra contou uma vez.</p></details>
       <details><summary>Funciona no celular?</summary><p>Percorremos entrada, raio-X, salvamento, download e exclusão dos dados em simulações de Android e iPhone. O teste em aparelhos físicos ainda será feito.</p></details>
-      <details><summary>Ler o texto do vídeo: Raio-X em seis perguntas</summary><p>Por onde começar a arrumar as finanças? O raio-X do WealthPilot responde em seis perguntas. Primeiro, você conta como ganha a vida. Se a renda varia, o app calcula a média dos últimos seis meses. Depois vêm os gastos, o dinheiro guardado e as dívidas. Por fim, seus objetivos, sua família e seus bens. A nota vai de zero a cem. Neste exemplo fictício, cinquenta e sete: atenção. Mais importante que a nota é o que fazer primeiro. Aqui, juntar a reserva mínima. Um toque leva esse passo para o seu plano. E cada indicador vem com uma explicação em linguagem simples.</p></details>
       <p>O WealthPilot ajuda a planejar. Ele não recomenda investimentos nem substitui um profissional. Os vídeos usam voz sintética.</p>
     </div>
   </section>
