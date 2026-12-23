@@ -256,4 +256,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   .links { display: grid; grid-template-columns: repeat(6, 1fr); }
   .links a { grid-column: span 2; justify-content: center; padding-inline: .3rem; }
   .links a:nth-last-child(-n+2) { grid-column: span 3; }
+  #contact .links a { grid-column: span 2; }
+  #contact .links a:nth-child(-n+2) { grid-column: 1 / -1; }
 }
