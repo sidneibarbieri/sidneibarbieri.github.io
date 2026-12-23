@@ -2,7 +2,7 @@ const TEXT = {
   en: {
     systems: {edge: 'Network edge', iot: 'IoT and firmware', browser: 'Browsers', os: 'Operating systems', mobile: 'Mobile platforms', client: 'Client applications', enterprise: 'Enterprise software', ics: 'Industrial control'},
     records: {kev: 'CISA KEV', project_zero: 'Project Zero'},
-    larger: 'you study more', smaller: 'you study less', equal: 'equal',
+    larger: 'study more', smaller: 'study less', equal: 'equal',
     lead: (paper, record, name, neglected) => `Network edge receives ${paper} of the papers and holds ${record} of the ${name} entries. ${neglected ? 'By this record, it looks neglected.' : 'By this record, it does not look neglected.'}`,
     papers: 'Papers', entries: 'entries', empty: 'Enter at least one count above zero.',
     summary: count => count ? `${count} of 8 answers depend on the record you choose (highlighted).` : 'Both records agree on all eight systems.',
@@ -11,7 +11,7 @@ const TEXT = {
   pt: {
     systems: {edge: 'Borda de rede', iot: 'IoT e firmware', browser: 'Navegadores', os: 'Sistemas operacionais', mobile: 'Plataformas móveis', client: 'Aplicações cliente', enterprise: 'Software corporativo', ics: 'Controle industrial'},
     records: {kev: 'CISA KEV', project_zero: 'Project Zero'},
-    larger: 'você estuda mais', smaller: 'você estuda menos', equal: 'igual',
+    larger: 'estuda mais', smaller: 'estuda menos', equal: 'igual',
     lead: (paper, record, name, neglected) => `A borda de rede recebe ${paper} dos artigos e tem ${record} das entradas do ${name}. ${neglected ? 'Por este registro, ela parece negligenciada.' : 'Por este registro, ela não parece negligenciada.'}`,
     papers: 'Artigos', entries: 'entradas', empty: 'Informe ao menos uma contagem acima de zero.',
     summary: count => count ? `${count} de 8 respostas dependem do registro escolhido (em destaque).` : 'Os dois registros concordam nos oito sistemas.',

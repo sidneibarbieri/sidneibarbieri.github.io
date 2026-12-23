@@ -50,3 +50,4 @@ pre{background:#173839;color:#fff;padding:16px;border-radius:6px;overflow:auto;f
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padding:26px 0 44px}
 @media(max-width:760px){body{font-size:16px}section{padding:44px 0}.hero{padding-top:40px}.three,ol.steps{grid-template-columns:1fr}.portfolio{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr 84px;gap:4px}.row strong{grid-column:1/-1}.controls label,.controls select{width:100%}header{position:static}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}nav a{flex:none;padding:5px 0}nav [data-idioma]{order:-1;color:var(--research);font-weight:650}.answers small{white-space:nowrap;font-size:.72rem}.answers th,.answers td{padding:8px 4px}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
