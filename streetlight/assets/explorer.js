@@ -46,7 +46,7 @@ function showComparison(data) {
 }
 
 function direction(share, reference) {
-  if (Math.abs(share - reference) < 1e-9) return text.equal;
+  if (percent(share) === percent(reference)) return text.equal;
   return share > reference ? text.larger : text.smaller;
 }
 
@@ -58,7 +58,10 @@ function showPortfolio(data) {
     return;
   }
   const own = sharesOf(counts), kev = sharesOf(data.records.kev), zero = sharesOf(data.records.project_zero);
-  const reverses = system => (own[system] - kev[system]) * (own[system] - zero[system]) < 0;
+  const reverses = system => {
+    const answers = [kev, zero].map(record => direction(own[system], record[system]));
+    return answers.includes(text.larger) && answers.includes(text.smaller);
+  };
   const cell = (system, record) => `<td>${percent(record[system])}<br><small>${direction(own[system], record[system])}</small></td>`;
   element('portfolio-summary').textContent = text.summary(SYSTEMS.filter(reverses).length);
   element('portfolio-result').innerHTML = `<table><thead><tr>${text.headings.map(name => `<th>${name}</th>`).join('')}</tr></thead><tbody>${SYSTEMS.map(system => `<tr${reverses(system) ? ' class="reverses"' : ''}><td><strong>${text.systems[system]}</strong></td><td>${percent(own[system])}</td>${cell(system, kev)}${cell(system, zero)}</tr>`).join('')}</tbody></table>`;
